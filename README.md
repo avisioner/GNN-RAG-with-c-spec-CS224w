@@ -1,12 +1,18 @@
 # SpecGraph-RAG
 
 Retrieval experiments over the C++23 N4950 specification: BM25, BGE-small Dense,
-weighted reciprocal rank fusion, optional cross-encoder reranking, and Dense +
-GraphExp. Evaluation retrieves distinct clauses with representative chunk evidence.
+weighted reciprocal rank fusion, optional cross-encoder reranking, Dense +
+GraphExp, and GNN reranking. Evaluation retrieves distinct clauses with
+representative chunk evidence.
 
 **Start with [Results](results/README.md)** for the combined findings, detailed
 results and saved runs. All result documents and experiment outputs live under
 `results/`; code and reproduction instructions stay with their implementations.
+
+The SpecQA v2 GNN experiments test unseen clauses, the explicit degree feature,
+and degree-preserving rewiring across 200 queries. [GNN results](results/gnn_v2_holdout_ablations/RESULTS.md)
+
+## Selected text retrieval results on SpecQA v1
 
 | Selected result | Recall@10 | Complete coverage@10 |
 | --- | ---: | ---: |
@@ -23,11 +29,11 @@ operator spellings only; benchmark labels and manual rewrites are excluded.
 | Directory | Contents |
 | --- | --- |
 | [baseline/](baseline/specgraph_baselines/README.md) | Text retrieval code, environment setup and tests |
-| [graph/](graph/specgraph_graph/README.md) | Clause graph construction and Dense + GraphExp |
+| `graph/` | [Clause graph construction and Dense + GraphExp](graph/specgraph_graph/README.md), [GNN reranking and reproduction](graph/specgraph_gnn/README.md) |
 | [experiments/](experiments/query_diagnostics/README.md) | Paired query representation experiment and verification |
 | [results/](results/README.md) | All results, rankings, metrics, audits and source snapshots |
-| `data/` | Canonical corpus (454 chunks, 82 clauses), 49-query benchmark and source graph |
-| `artifacts/` | Reusable clause graph and full question-only clause scores |
+| `data/` | N4950 corpus, reference graph, and [SpecQA benchmarks](docs/dataset/query_gen.md) |
+| `artifacts/` | SpecQA v1 corpus snapshot, clause graph and question-only clause scores |
 | [docs/](docs/README.md) | Dataset review guidance and milestone writing |
 
 ## Reproduce

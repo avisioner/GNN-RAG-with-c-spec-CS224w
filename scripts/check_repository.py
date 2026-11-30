@@ -44,14 +44,15 @@ def main() -> None:
 
     queries = baseline.read_records(ROOT / "data/benchmark/spec_benchmark_v1.jsonl")
     gold = {q["query_id"]: q["gold_clause_ids"] for q in queries}
-    chunks = {c["chunk_id"]: c for c in baseline.read_records(ROOT / "data/processed/chunks.jsonl")}
+    corpus_v1 = "artifacts/corpus_v1/chunks.jsonl"
+    chunks = {c["chunk_id"]: c for c in baseline.read_records(ROOT / corpus_v1)}
     clause_ids = {c["clause_id"] for c in chunks.values()}
     run_count = 0
     for directory in sorted((ROOT / "results/baseline").iterdir()):
         if not directory.is_dir() or not (directory / "metrics.json").exists():
             continue
         config = json.loads((directory / "run_config.json").read_text(encoding="utf-8"))
-        for key, source in (("chunks", "data/processed/chunks.jsonl"),
+        for key, source in (("chunks", corpus_v1),
                             ("queries", "data/benchmark/spec_benchmark_v1.jsonl")):
             if config["input_sha256"][key] != baseline.file_sha(ROOT / source):
                 raise ValueError(f"Input mismatch: {directory.name}/{key}")

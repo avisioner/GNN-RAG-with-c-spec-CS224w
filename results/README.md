@@ -1,12 +1,14 @@
 # Results
 
-All reported experiments use the unchanged 49-query benchmark and 454 chunks
-representing 82 N4950 clauses. Metrics count distinct clauses and average over
-queries. Complete coverage means every gold clause is retrieved. These are
-exploratory development comparisons: the same queries informed configuration
-choices, and no independent test set has validated the selected pipeline.
+The GNN clause holdout and ablations use SpecQA v2 with 200 queries and 2,387
+text-bearing clauses. [SpecQA v2 GNN results](gnn_v2_holdout_ablations/RESULTS.md)
 
-## Main comparison
+The original retrieval comparisons use the 49-query benchmark and 454 chunks
+representing 82 N4950 clauses. Those comparisons are exploratory because the
+same queries informed configuration choices. Metrics average over queries and
+count distinct clauses. Complete coverage requires retrieval of every gold clause.
+
+## Original text retrieval comparison
 
 Hybrid ratios are always **Dense:BM25**. The glossary is deterministic query
 preprocessing that retains the original question and full code.
@@ -23,7 +25,7 @@ preprocessing that retains the original question and full code.
 | Original question + code + glossary | Dense | 66.84% | 84.86% | 67.35% |
 | Original question + code + glossary | **Hybrid 2:1** | **80.10%** | **91.16%** | **79.59%** |
 
-## Findings
+## Findings from the original benchmark
 
 Automatic operator descriptions improve Hybrid Recall@10 by **20.92 percentage
 points** over the same question+code pipeline: 20 query wins, 1 loss and 28 ties.
@@ -56,6 +58,8 @@ answers; nine source chunks exceed the encoder's token limit.
 | Automatic operator glossary in the production baseline | [Operator glossary](baseline/operator_gloss/RESULTS.md) | [Metrics](baseline/operator_gloss/metrics.json), [rankings](baseline/operator_gloss/ranked_results.jsonl), [verification](baseline/operator_gloss/reproduction_verification.json) |
 | Nine paired query representations, four retrieval methods | [Overview](query_diagnostics/README.md), [full results](query_diagnostics/RESULTS.md) | [Per-query metrics](query_diagnostics/per_query.csv), [exact inputs](query_diagnostics/query_inputs.jsonl), [full scores](query_diagnostics/clause_scores.json), [pending rewrite review](query_diagnostics/rewrite_review.csv) |
 | Graph expansion milestone and ablations | [Graph results](milestone/RESULTS.md) | [Per-query metrics](milestone/per_query.csv), [data audit](milestone/data_validation.md), [configuration](milestone/run_config.json) |
+| GNN milestone on SpecQA v1 | [GNN milestone](gnn_milestone/RESULTS.md) | [Per-query metrics](gnn_milestone/per_query.csv), [configuration](gnn_milestone/run_config.json) |
+| GNN clause holdout and ablations on SpecQA v2 | [SpecQA v2 GNN results](gnn_v2_holdout_ablations/RESULTS.md) | [Per-query rankings and metrics](gnn_v2_holdout_ablations/per_query.csv), [configuration and fold membership](gnn_v2_holdout_ablations/run_config.json), [reproduction](../graph/specgraph_gnn/README.md) |
 
 ## Reproduction and provenance
 

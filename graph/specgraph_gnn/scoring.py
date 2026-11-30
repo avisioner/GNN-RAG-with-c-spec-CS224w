@@ -5,12 +5,13 @@ benchmark scores): `document_text` for chunks, `lexical_tokens(·, "content")`
 for BM25, BGE-small with the BGE query prefix, normalized embeddings. This adds
 the mean-over-chunks dense score, which needs the per-chunk matrix.
 
-`check_benchmark_reproduction()` re-scores the 49 benchmark questions this way
+`benchmark_scores()` re-scores the 49 benchmark questions this way
 and requires an exact match with artifacts/scores/question_scores.json.
 """
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -27,36 +28,47 @@ BGE_PREFIX = "Represent this sentence for searching relevant passages: "
 class Scorer:
     """Holds the BM25 index and chunk embeddings; scores lists of query strings."""
 
-    def __init__(self, threads: int = 4) -> None:
-        self.chunks = load_corpus_v1()
+    def __init__(self, threads: int = 4, *, chunks: list[dict[str, Any]] | None = None,
+                 revision: str | None = None) -> None:
+        self.chunks = load_corpus_v1() if chunks is None else chunks
         self.clauses = corpus_clauses(self.chunks)
-        self.chunk_clause = [c["clause_id"] for c in self.chunks]
-        idx = {c: i for i, c in enumerate(self.clauses)}
-        self.member = np.zeros((len(self.clauses), len(self.chunks)))     # clause x chunk indicator
-        for j, c in enumerate(self.chunk_clause):
-            self.member[idx[c], j] = 1.0
+        self.chunk_clause = np.array([c["clause_id"] for c in self.chunks])
         texts = [erica.document_text(c) for c in self.chunks]
-        self.bm25 = erica.BM25([erica.lexical_tokens(t, LEXICAL_MODE) for t in texts])
+        self.tokens = [erica.lexical_tokens(t, LEXICAL_MODE) for t in texts]
 
         os.environ.setdefault("HF_HOME", str(GRAPH_MODULE_DIR.parents[1] / "baseline" / ".cache" / "huggingface"))
         os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
         import torch
         torch.set_num_threads(threads)
         from sentence_transformers import SentenceTransformer
-        self.model = SentenceTransformer(MODEL_NAME)
+        hub_dir = os.environ.get("HF_HUB_CACHE", str(Path(os.environ["HF_HOME"]) / "hub"))
+        self.model = SentenceTransformer(MODEL_NAME, revision=revision, cache_folder=hub_dir)
         self.doc_vecs = self.model.encode_document(texts, normalize_embeddings=True, show_progress_bar=False)
+        order = np.argsort(self.chunk_clause, kind="stable")
+        self.chunk_clause = self.chunk_clause[order]
+        self.doc_vecs = self.doc_vecs[order]
+        self.tokens = [self.tokens[i] for i in order]
 
-    def score(self, qtexts: list[str]) -> dict[str, np.ndarray]:
-        """[n_queries, n_clauses] arrays: dense_max, dense_mean, bm25_max."""
-        q_vecs = self.model.encode_query(qtexts, prompt=BGE_PREFIX, normalize_embeddings=True,
-                                         show_progress_bar=False)
-        chunk_dense = q_vecs @ self.doc_vecs.T
-        dense_max = np.stack([clause_scores.chunk_to_clause_max(r, self.chunk_clause, self.clauses)
-                              for r in chunk_dense])
-        dense_mean = chunk_dense @ self.member.T / self.member.sum(axis=1)
-        bm25_max = np.stack([clause_scores.chunk_to_clause_max(
-            np.array(self.bm25.get_scores(erica.lexical_tokens(t, LEXICAL_MODE))), self.chunk_clause, self.clauses)
-            for t in qtexts])
+    def encode_queries(self, qtexts: list[str]) -> np.ndarray:
+        return self.model.encode_query(qtexts, prompt=BGE_PREFIX, normalize_embeddings=True, show_progress_bar=False)
+
+    def score(self, qtexts: list[str], *, exclude_clauses: set[str] | None = None,
+              query_vecs: np.ndarray | None = None) -> dict[str, np.ndarray]:
+        """Score the retained clauses in sorted order, fitting BM25 on their chunks only."""
+        kept = np.flatnonzero(~np.isin(self.chunk_clause, sorted(exclude_clauses or ())))
+        if not len(kept):
+            raise ValueError("Scoring requires at least one retained clause")
+        clauses = self.chunk_clause[kept]
+        starts = np.r_[0, np.flatnonzero(clauses[1:] != clauses[:-1]) + 1]
+        counts = np.diff(np.r_[starts, len(kept)])
+        if query_vecs is None:
+            query_vecs = self.encode_queries(qtexts)
+        chunk_dense = query_vecs @ self.doc_vecs[kept].T
+        dense_max = np.maximum.reduceat(chunk_dense, starts, axis=1)
+        dense_mean = np.add.reduceat(chunk_dense.astype(np.float64), starts, axis=1) / counts
+        bm25 = erica.BM25([self.tokens[i] for i in kept])
+        bm25_max = np.stack([np.maximum.reduceat(bm25.get_scores(erica.lexical_tokens(t, LEXICAL_MODE)), starts)
+                             for t in qtexts])
         return {"dense_max": dense_max, "dense_mean": dense_mean, "bm25_max": bm25_max}
 
 

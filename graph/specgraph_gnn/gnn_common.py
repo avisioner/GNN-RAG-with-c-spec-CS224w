@@ -1,10 +1,4 @@
-"""Paths and imports shared by the GNN milestone module.
-
-Everything here runs on the *old* 82-clause corpus (commit 7a29ead), extracted to
-artifacts/corpus_v1/chunks.jsonl, because the benchmark queries were written
-against it. data/processed/chunks.jsonl now holds Monami's 460-clause parse and
-is not used.
-"""
+"""Shared GNN paths, loaders, and the pinned 82-clause milestone corpus."""
 from __future__ import annotations
 
 import hashlib

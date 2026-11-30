@@ -59,6 +59,21 @@ class Reranker(nn.Module):
             hs.append(h)
         return self.head(torch.cat(hs, dim=-1)).squeeze(-1)
 
+    def forward_shared_graph(self, x: Tensor, relations: tuple[Tensor, ...]) -> Tensor:
+        """R-GCN on [queries, nodes, features] without duplicating the graph per query."""
+        h = torch.relu(self.inp(x))
+        hs = [x, h]
+        for conv in self.convs:
+            batch, nodes, width = h.shape
+            flat = h.transpose(0, 1).reshape(nodes, batch * width)
+            out = 0
+            for adj, weight in zip(relations, conv.weight, strict=True):
+                means = torch.sparse.mm(adj, flat).reshape(nodes, batch, width).transpose(0, 1)
+                out = out + means @ weight
+            h = self.drop(torch.relu(out + h @ conv.root + conv.bias))
+            hs.append(h)
+        return self.head(torch.cat(hs, dim=-1)).squeeze(-1)
+
 
 def listwise_loss(logits: Tensor, gold: Tensor) -> Tensor:
     """Multi-positive listwise softmax, averaged over queries.
