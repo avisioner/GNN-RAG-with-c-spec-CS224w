@@ -1,0 +1,1631 @@
+{
+  "generated_utc": "2026-12-08T04:45:17+00:00",
+  "git_commit": "758c44b1bcf1a16f40540dfd50be36b57b0a6c45",
+  "working_tree_dirty": true,
+  "data": {
+    "data/benchmark/spec_benchmark_v2.jsonl": "af9ebf865d600f06f6a77f9a623cf313867a43ab31e8cb9e6455b8904955151f",
+    "data/processed/chunks.jsonl": "0de991b2f253f4f3890f7e8b0b4965cc11de2976a0924dc4c7b4a0eb15970b1a",
+    "data/graph/spec_graph.json": "884b8bd86eb7262618ce28a9815602ed53e15a0787244a1c9beab070ab1a80bb"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "torch": "2.15.0",
+    "torch-geometric": "2.8.1",
+    "sentence-transformers": "5.7.0"
+  },
+  "query_mode": "question",
+  "lexical_mode": "content",
+  "dense_model": "BAAI/bge-small-en-v1.5",
+  "dense_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "dense_prefix": "Represent this sentence for searching relevant passages: ",
+  "n_chunks": 12581,
+  "n_clauses": 2387,
+  "n_queries": 200,
+  "n_sibling_pairs": 8767,
+  "relations": {
+    "refs+sibling": {
+      "labels": [
+        "references (fwd)",
+        "references (rev)",
+        "sibling (both)"
+      ],
+      "directed_edges": 26388
+    },
+    "refs only": {
+      "labels": [
+        "references (fwd)",
+        "references (rev)"
+      ],
+      "directed_edges": 8854
+    }
+  },
+  "fold_seed": 0,
+  "model_seeds": [
+    0,
+    1,
+    2
+  ],
+  "graphexp": {
+    "seed_k": 5,
+    "hops": 1,
+    "lam": 0.5
+  },
+  "models": {
+    "MLP": {
+      "kind": "mlp",
+      "relation_set": "refs only",
+      "layers": 2
+    },
+    "R-GCN": {
+      "kind": "rgcn",
+      "relation_set": "refs only",
+      "layers": 2
+    },
+    "GraphSAGE": {
+      "kind": "sage",
+      "relation_set": "refs only",
+      "layers": 2
+    },
+    "GAT": {
+      "kind": "gat",
+      "relation_set": "refs only",
+      "layers": 2
+    },
+    "MLP (sibling degree)": {
+      "kind": "mlp",
+      "relation_set": "refs+sibling",
+      "layers": 2
+    },
+    "R-GCN + sibling": {
+      "kind": "rgcn",
+      "relation_set": "refs+sibling",
+      "layers": 2
+    },
+    "GraphSAGE + sibling": {
+      "kind": "sage",
+      "relation_set": "refs+sibling",
+      "layers": 2
+    },
+    "GAT + sibling": {
+      "kind": "gat",
+      "relation_set": "refs+sibling",
+      "layers": 2
+    },
+    "R-GCN, 1 layer": {
+      "kind": "rgcn",
+      "relation_set": "refs only",
+      "layers": 1
+    },
+    "R-GCN, 3 layers": {
+      "kind": "rgcn",
+      "relation_set": "refs only",
+      "layers": 3
+    }
+  },
+  "train_config_defaults": {
+    "kind": "<per model>",
+    "relation_set": "<per model>",
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.2,
+    "lr": 0.005,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "max_epochs": 100,
+    "patience": 15,
+    "gat_heads": 4
+  },
+  "shared_graph_rgcn": true,
+  "tiled_graph_kinds": [
+    "sage",
+    "gat"
+  ],
+  "gold_link_groups": {
+    "single gold": 38,
+    "gold 2 hops apart": 35,
+    "gold adjacent": 95,
+    "gold farther apart": 32
+  },
+  "runs": [
+    {
+      "method": "GAT",
+      "fold": 0,
+      "model_seed": 0,
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "val_recall@5": 0.7124999761581421,
+      "seconds": 35.4,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 0,
+      "model_seed": 1,
+      "best_epoch": 10,
+      "epochs_run": 25,
+      "val_recall@5": 0.7124999761581421,
+      "seconds": 32.6,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 0,
+      "model_seed": 2,
+      "best_epoch": 10,
+      "epochs_run": 25,
+      "val_recall@5": 0.7124999761581421,
+      "seconds": 31.1,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 1,
+      "model_seed": 0,
+      "best_epoch": 46,
+      "epochs_run": 61,
+      "val_recall@5": 0.6833333969116211,
+      "seconds": 78.7,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 1,
+      "model_seed": 1,
+      "best_epoch": 11,
+      "epochs_run": 26,
+      "val_recall@5": 0.6583333611488342,
+      "seconds": 33.1,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 1,
+      "model_seed": 2,
+      "best_epoch": 15,
+      "epochs_run": 30,
+      "val_recall@5": 0.6833333373069763,
+      "seconds": 38.1,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 2,
+      "model_seed": 0,
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "val_recall@5": 0.6499999761581421,
+      "seconds": 34.1,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 2,
+      "model_seed": 1,
+      "best_epoch": 38,
+      "epochs_run": 53,
+      "val_recall@5": 0.6875,
+      "seconds": 67.4,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 2,
+      "model_seed": 2,
+      "best_epoch": 39,
+      "epochs_run": 54,
+      "val_recall@5": 0.6791666746139526,
+      "seconds": 68.9,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 3,
+      "model_seed": 0,
+      "best_epoch": 14,
+      "epochs_run": 29,
+      "val_recall@5": 0.699999988079071,
+      "seconds": 327.7,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 3,
+      "model_seed": 1,
+      "best_epoch": 49,
+      "epochs_run": 64,
+      "val_recall@5": 0.7708333730697632,
+      "seconds": 408.3,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 3,
+      "model_seed": 2,
+      "best_epoch": 63,
+      "epochs_run": 78,
+      "val_recall@5": 0.7708333730697632,
+      "seconds": 129.7,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 4,
+      "model_seed": 0,
+      "best_epoch": 21,
+      "epochs_run": 36,
+      "val_recall@5": 0.7333333492279053,
+      "seconds": 44.4,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 4,
+      "model_seed": 1,
+      "best_epoch": 29,
+      "epochs_run": 44,
+      "val_recall@5": 0.7458333373069763,
+      "seconds": 50.8,
+      "cached": false
+    },
+    {
+      "method": "GAT",
+      "fold": 4,
+      "model_seed": 2,
+      "best_epoch": 24,
+      "epochs_run": 39,
+      "val_recall@5": 0.7333333492279053,
+      "seconds": 43.9,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 0,
+      "model_seed": 0,
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "val_recall@5": 0.7041667103767395,
+      "seconds": 71.6,
+      "cached": true
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 0,
+      "model_seed": 1,
+      "best_epoch": 14,
+      "epochs_run": 29,
+      "val_recall@5": 0.7124999761581421,
+      "seconds": 153.6,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 0,
+      "model_seed": 2,
+      "best_epoch": 16,
+      "epochs_run": 31,
+      "val_recall@5": 0.7124999761581421,
+      "seconds": 155.6,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 1,
+      "model_seed": 0,
+      "best_epoch": 31,
+      "epochs_run": 46,
+      "val_recall@5": 0.6666666865348816,
+      "seconds": 137.6,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 1,
+      "model_seed": 1,
+      "best_epoch": 10,
+      "epochs_run": 25,
+      "val_recall@5": 0.6666666865348816,
+      "seconds": 75.2,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 1,
+      "model_seed": 2,
+      "best_epoch": 21,
+      "epochs_run": 36,
+      "val_recall@5": 0.6541666984558105,
+      "seconds": 119.6,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 2,
+      "model_seed": 0,
+      "best_epoch": 46,
+      "epochs_run": 61,
+      "val_recall@5": 0.699999988079071,
+      "seconds": 328.0,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 2,
+      "model_seed": 1,
+      "best_epoch": 27,
+      "epochs_run": 42,
+      "val_recall@5": 0.6708333492279053,
+      "seconds": 267.1,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 2,
+      "model_seed": 2,
+      "best_epoch": 18,
+      "epochs_run": 33,
+      "val_recall@5": 0.6708333492279053,
+      "seconds": 170.5,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 3,
+      "model_seed": 0,
+      "best_epoch": 18,
+      "epochs_run": 33,
+      "val_recall@5": 0.699999988079071,
+      "seconds": 181.9,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 3,
+      "model_seed": 1,
+      "best_epoch": 16,
+      "epochs_run": 31,
+      "val_recall@5": 0.7124999761581421,
+      "seconds": 145.1,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 3,
+      "model_seed": 2,
+      "best_epoch": 17,
+      "epochs_run": 32,
+      "val_recall@5": 0.7250000238418579,
+      "seconds": 144.2,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 4,
+      "model_seed": 0,
+      "best_epoch": 27,
+      "epochs_run": 42,
+      "val_recall@5": 0.7208333611488342,
+      "seconds": 137.2,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 4,
+      "model_seed": 1,
+      "best_epoch": 21,
+      "epochs_run": 36,
+      "val_recall@5": 0.7041667103767395,
+      "seconds": 124.9,
+      "cached": false
+    },
+    {
+      "method": "GAT + sibling",
+      "fold": 4,
+      "model_seed": 2,
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "val_recall@5": 0.6791666746139526,
+      "seconds": 62.7,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 0,
+      "model_seed": 0,
+      "best_epoch": 9,
+      "epochs_run": 24,
+      "val_recall@5": 0.7250000238418579,
+      "seconds": 6.6,
+      "cached": true
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 0,
+      "model_seed": 1,
+      "best_epoch": 8,
+      "epochs_run": 23,
+      "val_recall@5": 0.7041667103767395,
+      "seconds": 5.8,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 0,
+      "model_seed": 2,
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "val_recall@5": 0.7041667103767395,
+      "seconds": 6.8,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 1,
+      "model_seed": 0,
+      "best_epoch": 23,
+      "epochs_run": 38,
+      "val_recall@5": 0.6708333492279053,
+      "seconds": 9.8,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 1,
+      "model_seed": 1,
+      "best_epoch": 9,
+      "epochs_run": 24,
+      "val_recall@5": 0.6708333492279053,
+      "seconds": 6.4,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 1,
+      "model_seed": 2,
+      "best_epoch": 9,
+      "epochs_run": 24,
+      "val_recall@5": 0.6458333730697632,
+      "seconds": 6.2,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 2,
+      "model_seed": 0,
+      "best_epoch": 10,
+      "epochs_run": 25,
+      "val_recall@5": 0.6499999761581421,
+      "seconds": 7.0,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 2,
+      "model_seed": 1,
+      "best_epoch": 21,
+      "epochs_run": 36,
+      "val_recall@5": 0.6625000238418579,
+      "seconds": 10.2,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 2,
+      "model_seed": 2,
+      "best_epoch": 15,
+      "epochs_run": 30,
+      "val_recall@5": 0.6499999761581421,
+      "seconds": 8.4,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 3,
+      "model_seed": 0,
+      "best_epoch": 19,
+      "epochs_run": 34,
+      "val_recall@5": 0.699999988079071,
+      "seconds": 9.7,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 3,
+      "model_seed": 1,
+      "best_epoch": 6,
+      "epochs_run": 21,
+      "val_recall@5": 0.6875,
+      "seconds": 6.0,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 3,
+      "model_seed": 2,
+      "best_epoch": 23,
+      "epochs_run": 38,
+      "val_recall@5": 0.699999988079071,
+      "seconds": 10.4,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 4,
+      "model_seed": 0,
+      "best_epoch": 2,
+      "epochs_run": 17,
+      "val_recall@5": 0.6833333373069763,
+      "seconds": 4.7,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 4,
+      "model_seed": 1,
+      "best_epoch": 27,
+      "epochs_run": 42,
+      "val_recall@5": 0.7208333611488342,
+      "seconds": 11.5,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE",
+      "fold": 4,
+      "model_seed": 2,
+      "best_epoch": 21,
+      "epochs_run": 36,
+      "val_recall@5": 0.7083333730697632,
+      "seconds": 9.9,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 0,
+      "model_seed": 0,
+      "best_epoch": 9,
+      "epochs_run": 24,
+      "val_recall@5": 0.6916667222976685,
+      "seconds": 11.0,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 0,
+      "model_seed": 1,
+      "best_epoch": 25,
+      "epochs_run": 40,
+      "val_recall@5": 0.7041667103767395,
+      "seconds": 18.2,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 0,
+      "model_seed": 2,
+      "best_epoch": 16,
+      "epochs_run": 31,
+      "val_recall@5": 0.6916667222976685,
+      "seconds": 14.1,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 1,
+      "model_seed": 0,
+      "best_epoch": 7,
+      "epochs_run": 22,
+      "val_recall@5": 0.6541666984558105,
+      "seconds": 10.0,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 1,
+      "model_seed": 1,
+      "best_epoch": 8,
+      "epochs_run": 23,
+      "val_recall@5": 0.6541666984558105,
+      "seconds": 11.5,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 1,
+      "model_seed": 2,
+      "best_epoch": 11,
+      "epochs_run": 26,
+      "val_recall@5": 0.6666666865348816,
+      "seconds": 13.0,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 2,
+      "model_seed": 0,
+      "best_epoch": 26,
+      "epochs_run": 41,
+      "val_recall@5": 0.6708333492279053,
+      "seconds": 19.5,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 2,
+      "model_seed": 1,
+      "best_epoch": 39,
+      "epochs_run": 54,
+      "val_recall@5": 0.6916667222976685,
+      "seconds": 25.4,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 2,
+      "model_seed": 2,
+      "best_epoch": 40,
+      "epochs_run": 55,
+      "val_recall@5": 0.6708333492279053,
+      "seconds": 26.2,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 3,
+      "model_seed": 0,
+      "best_epoch": 36,
+      "epochs_run": 51,
+      "val_recall@5": 0.7250000238418579,
+      "seconds": 25.2,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 3,
+      "model_seed": 1,
+      "best_epoch": 9,
+      "epochs_run": 24,
+      "val_recall@5": 0.699999988079071,
+      "seconds": 12.1,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 3,
+      "model_seed": 2,
+      "best_epoch": 32,
+      "epochs_run": 47,
+      "val_recall@5": 0.737500011920929,
+      "seconds": 24.4,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 4,
+      "model_seed": 0,
+      "best_epoch": 2,
+      "epochs_run": 17,
+      "val_recall@5": 0.6708333492279053,
+      "seconds": 9.1,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 4,
+      "model_seed": 1,
+      "best_epoch": 7,
+      "epochs_run": 22,
+      "val_recall@5": 0.6958333253860474,
+      "seconds": 11.4,
+      "cached": false
+    },
+    {
+      "method": "GraphSAGE + sibling",
+      "fold": 4,
+      "model_seed": 2,
+      "best_epoch": 6,
+      "epochs_run": 21,
+      "val_recall@5": 0.6583333611488342,
+      "seconds": 11.1,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 0,
+      "model_seed": 0,
+      "best_epoch": 9,
+      "epochs_run": 24,
+      "val_recall@5": 0.7250000238418579,
+      "seconds": 2.3,
+      "cached": true
+    },
+    {
+      "method": "MLP",
+      "fold": 0,
+      "model_seed": 1,
+      "best_epoch": 8,
+      "epochs_run": 23,
+      "val_recall@5": 0.7124999761581421,
+      "seconds": 5.5,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 0,
+      "model_seed": 2,
+      "best_epoch": 9,
+      "epochs_run": 24,
+      "val_recall@5": 0.7250000238418579,
+      "seconds": 5.7,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 1,
+      "model_seed": 0,
+      "best_epoch": 11,
+      "epochs_run": 26,
+      "val_recall@5": 0.6333333253860474,
+      "seconds": 6.2,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 1,
+      "model_seed": 1,
+      "best_epoch": 11,
+      "epochs_run": 26,
+      "val_recall@5": 0.6333333253860474,
+      "seconds": 6.2,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 1,
+      "model_seed": 2,
+      "best_epoch": 19,
+      "epochs_run": 34,
+      "val_recall@5": 0.6333333253860474,
+      "seconds": 8.2,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 2,
+      "model_seed": 0,
+      "best_epoch": 11,
+      "epochs_run": 26,
+      "val_recall@5": 0.6208333373069763,
+      "seconds": 6.3,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 2,
+      "model_seed": 1,
+      "best_epoch": 17,
+      "epochs_run": 32,
+      "val_recall@5": 0.6166666746139526,
+      "seconds": 7.6,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 2,
+      "model_seed": 2,
+      "best_epoch": 7,
+      "epochs_run": 22,
+      "val_recall@5": 0.6208333373069763,
+      "seconds": 5.3,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 3,
+      "model_seed": 0,
+      "best_epoch": 20,
+      "epochs_run": 35,
+      "val_recall@5": 0.675000011920929,
+      "seconds": 8.4,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 3,
+      "model_seed": 1,
+      "best_epoch": 10,
+      "epochs_run": 25,
+      "val_recall@5": 0.6625000238418579,
+      "seconds": 6.0,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 3,
+      "model_seed": 2,
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "val_recall@5": 0.675000011920929,
+      "seconds": 6.5,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 4,
+      "model_seed": 0,
+      "best_epoch": 9,
+      "epochs_run": 24,
+      "val_recall@5": 0.6958333253860474,
+      "seconds": 5.9,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 4,
+      "model_seed": 1,
+      "best_epoch": 8,
+      "epochs_run": 23,
+      "val_recall@5": 0.6708333492279053,
+      "seconds": 5.9,
+      "cached": false
+    },
+    {
+      "method": "MLP",
+      "fold": 4,
+      "model_seed": 2,
+      "best_epoch": 31,
+      "epochs_run": 46,
+      "val_recall@5": 0.6833333373069763,
+      "seconds": 12.0,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 0,
+      "model_seed": 0,
+      "best_epoch": 14,
+      "epochs_run": 29,
+      "val_recall@5": 0.7291666865348816,
+      "seconds": 7.9,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 0,
+      "model_seed": 1,
+      "best_epoch": 30,
+      "epochs_run": 45,
+      "val_recall@5": 0.7166666984558105,
+      "seconds": 12.2,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 0,
+      "model_seed": 2,
+      "best_epoch": 13,
+      "epochs_run": 28,
+      "val_recall@5": 0.7250000238418579,
+      "seconds": 7.6,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 1,
+      "model_seed": 0,
+      "best_epoch": 24,
+      "epochs_run": 39,
+      "val_recall@5": 0.6416667103767395,
+      "seconds": 10.9,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 1,
+      "model_seed": 1,
+      "best_epoch": 38,
+      "epochs_run": 53,
+      "val_recall@5": 0.6416667103767395,
+      "seconds": 15.0,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 1,
+      "model_seed": 2,
+      "best_epoch": 22,
+      "epochs_run": 37,
+      "val_recall@5": 0.6416667103767395,
+      "seconds": 10.9,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 2,
+      "model_seed": 0,
+      "best_epoch": 10,
+      "epochs_run": 25,
+      "val_recall@5": 0.6041666865348816,
+      "seconds": 7.5,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 2,
+      "model_seed": 1,
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "val_recall@5": 0.6166666746139526,
+      "seconds": 8.0,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 2,
+      "model_seed": 2,
+      "best_epoch": 17,
+      "epochs_run": 32,
+      "val_recall@5": 0.6166666746139526,
+      "seconds": 9.4,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 3,
+      "model_seed": 0,
+      "best_epoch": 23,
+      "epochs_run": 38,
+      "val_recall@5": 0.675000011920929,
+      "seconds": 11.4,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 3,
+      "model_seed": 1,
+      "best_epoch": 9,
+      "epochs_run": 24,
+      "val_recall@5": 0.6499999761581421,
+      "seconds": 7.2,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 3,
+      "model_seed": 2,
+      "best_epoch": 13,
+      "epochs_run": 28,
+      "val_recall@5": 0.6625000238418579,
+      "seconds": 8.2,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 4,
+      "model_seed": 0,
+      "best_epoch": 9,
+      "epochs_run": 24,
+      "val_recall@5": 0.6833333373069763,
+      "seconds": 7.0,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 4,
+      "model_seed": 1,
+      "best_epoch": 7,
+      "epochs_run": 22,
+      "val_recall@5": 0.6458333730697632,
+      "seconds": 6.4,
+      "cached": false
+    },
+    {
+      "method": "MLP (sibling degree)",
+      "fold": 4,
+      "model_seed": 2,
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "val_recall@5": 0.6583333611488342,
+      "seconds": 8.2,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 0,
+      "model_seed": 0,
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "val_recall@5": 0.7416666746139526,
+      "seconds": 8.1,
+      "cached": true
+    },
+    {
+      "method": "R-GCN",
+      "fold": 0,
+      "model_seed": 1,
+      "best_epoch": 14,
+      "epochs_run": 29,
+      "val_recall@5": 0.7291666865348816,
+      "seconds": 16.5,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 0,
+      "model_seed": 2,
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "val_recall@5": 0.7291666865348816,
+      "seconds": 15.4,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 1,
+      "model_seed": 0,
+      "best_epoch": 6,
+      "epochs_run": 21,
+      "val_recall@5": 0.6333333253860474,
+      "seconds": 12.1,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 1,
+      "model_seed": 1,
+      "best_epoch": 26,
+      "epochs_run": 41,
+      "val_recall@5": 0.6958333253860474,
+      "seconds": 23.7,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 1,
+      "model_seed": 2,
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "val_recall@5": 0.6583333611488342,
+      "seconds": 15.7,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 2,
+      "model_seed": 0,
+      "best_epoch": 30,
+      "epochs_run": 45,
+      "val_recall@5": 0.6875,
+      "seconds": 27.6,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 2,
+      "model_seed": 1,
+      "best_epoch": 14,
+      "epochs_run": 29,
+      "val_recall@5": 0.6541666984558105,
+      "seconds": 17.7,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 2,
+      "model_seed": 2,
+      "best_epoch": 32,
+      "epochs_run": 47,
+      "val_recall@5": 0.6583333611488342,
+      "seconds": 28.7,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 3,
+      "model_seed": 0,
+      "best_epoch": 5,
+      "epochs_run": 20,
+      "val_recall@5": 0.7250000238418579,
+      "seconds": 12.0,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 3,
+      "model_seed": 1,
+      "best_epoch": 6,
+      "epochs_run": 21,
+      "val_recall@5": 0.7124999761581421,
+      "seconds": 13.0,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 3,
+      "model_seed": 2,
+      "best_epoch": 47,
+      "epochs_run": 62,
+      "val_recall@5": 0.7541667222976685,
+      "seconds": 38.8,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 4,
+      "model_seed": 0,
+      "best_epoch": 13,
+      "epochs_run": 28,
+      "val_recall@5": 0.7291666865348816,
+      "seconds": 17.6,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 4,
+      "model_seed": 1,
+      "best_epoch": 23,
+      "epochs_run": 38,
+      "val_recall@5": 0.7208333611488342,
+      "seconds": 23.2,
+      "cached": false
+    },
+    {
+      "method": "R-GCN",
+      "fold": 4,
+      "model_seed": 2,
+      "best_epoch": 9,
+      "epochs_run": 24,
+      "val_recall@5": 0.7083333730697632,
+      "seconds": 14.8,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 0,
+      "model_seed": 0,
+      "best_epoch": 42,
+      "epochs_run": 57,
+      "val_recall@5": 0.7791666984558105,
+      "seconds": 23.4,
+      "cached": true
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 0,
+      "model_seed": 1,
+      "best_epoch": 14,
+      "epochs_run": 29,
+      "val_recall@5": 0.7291666865348816,
+      "seconds": 23.0,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 0,
+      "model_seed": 2,
+      "best_epoch": 24,
+      "epochs_run": 39,
+      "val_recall@5": 0.7291666865348816,
+      "seconds": 30.1,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 1,
+      "model_seed": 0,
+      "best_epoch": 25,
+      "epochs_run": 40,
+      "val_recall@5": 0.6708333492279053,
+      "seconds": 30.9,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 1,
+      "model_seed": 1,
+      "best_epoch": 10,
+      "epochs_run": 25,
+      "val_recall@5": 0.6583333611488342,
+      "seconds": 19.4,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 1,
+      "model_seed": 2,
+      "best_epoch": 17,
+      "epochs_run": 32,
+      "val_recall@5": 0.6666666865348816,
+      "seconds": 24.7,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 2,
+      "model_seed": 0,
+      "best_epoch": 29,
+      "epochs_run": 44,
+      "val_recall@5": 0.6958333253860474,
+      "seconds": 33.5,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 2,
+      "model_seed": 1,
+      "best_epoch": 25,
+      "epochs_run": 40,
+      "val_recall@5": 0.7083333730697632,
+      "seconds": 30.4,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 2,
+      "model_seed": 2,
+      "best_epoch": 45,
+      "epochs_run": 60,
+      "val_recall@5": 0.6958333253860474,
+      "seconds": 45.6,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 3,
+      "model_seed": 0,
+      "best_epoch": 18,
+      "epochs_run": 33,
+      "val_recall@5": 0.7291666865348816,
+      "seconds": 25.6,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 3,
+      "model_seed": 1,
+      "best_epoch": 5,
+      "epochs_run": 20,
+      "val_recall@5": 0.7250000238418579,
+      "seconds": 15.3,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 3,
+      "model_seed": 2,
+      "best_epoch": 28,
+      "epochs_run": 43,
+      "val_recall@5": 0.7250000238418579,
+      "seconds": 33.0,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 4,
+      "model_seed": 0,
+      "best_epoch": 45,
+      "epochs_run": 60,
+      "val_recall@5": 0.800000011920929,
+      "seconds": 45.2,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 4,
+      "model_seed": 1,
+      "best_epoch": 22,
+      "epochs_run": 37,
+      "val_recall@5": 0.75,
+      "seconds": 28.1,
+      "cached": false
+    },
+    {
+      "method": "R-GCN + sibling",
+      "fold": 4,
+      "model_seed": 2,
+      "best_epoch": 11,
+      "epochs_run": 26,
+      "val_recall@5": 0.7541667222976685,
+      "seconds": 20.0,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 0,
+      "model_seed": 0,
+      "best_epoch": 29,
+      "epochs_run": 44,
+      "val_recall@5": 0.7541667222976685,
+      "seconds": 14.8,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 0,
+      "model_seed": 1,
+      "best_epoch": 13,
+      "epochs_run": 28,
+      "val_recall@5": 0.7291666865348816,
+      "seconds": 9.2,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 0,
+      "model_seed": 2,
+      "best_epoch": 27,
+      "epochs_run": 42,
+      "val_recall@5": 0.7416666746139526,
+      "seconds": 13.9,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 1,
+      "model_seed": 0,
+      "best_epoch": 18,
+      "epochs_run": 33,
+      "val_recall@5": 0.6583333611488342,
+      "seconds": 10.7,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 1,
+      "model_seed": 1,
+      "best_epoch": 9,
+      "epochs_run": 24,
+      "val_recall@5": 0.6458333730697632,
+      "seconds": 7.7,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 1,
+      "model_seed": 2,
+      "best_epoch": 21,
+      "epochs_run": 36,
+      "val_recall@5": 0.6708333492279053,
+      "seconds": 11.9,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 2,
+      "model_seed": 0,
+      "best_epoch": 14,
+      "epochs_run": 29,
+      "val_recall@5": 0.6625000238418579,
+      "seconds": 9.6,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 2,
+      "model_seed": 1,
+      "best_epoch": 15,
+      "epochs_run": 30,
+      "val_recall@5": 0.6625000238418579,
+      "seconds": 9.9,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 2,
+      "model_seed": 2,
+      "best_epoch": 11,
+      "epochs_run": 26,
+      "val_recall@5": 0.6416667103767395,
+      "seconds": 8.6,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 3,
+      "model_seed": 0,
+      "best_epoch": 7,
+      "epochs_run": 22,
+      "val_recall@5": 0.7250000238418579,
+      "seconds": 7.3,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 3,
+      "model_seed": 1,
+      "best_epoch": 6,
+      "epochs_run": 21,
+      "val_recall@5": 0.7124999761581421,
+      "seconds": 7.5,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 3,
+      "model_seed": 2,
+      "best_epoch": 10,
+      "epochs_run": 25,
+      "val_recall@5": 0.7250000238418579,
+      "seconds": 8.9,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 4,
+      "model_seed": 0,
+      "best_epoch": 24,
+      "epochs_run": 39,
+      "val_recall@5": 0.6958333253860474,
+      "seconds": 15.0,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 4,
+      "model_seed": 1,
+      "best_epoch": 19,
+      "epochs_run": 34,
+      "val_recall@5": 0.7083333730697632,
+      "seconds": 13.6,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 1 layer",
+      "fold": 4,
+      "model_seed": 2,
+      "best_epoch": 17,
+      "epochs_run": 32,
+      "val_recall@5": 0.7083333730697632,
+      "seconds": 12.9,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 0,
+      "model_seed": 0,
+      "best_epoch": 10,
+      "epochs_run": 25,
+      "val_recall@5": 0.7291666865348816,
+      "seconds": 24.8,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 0,
+      "model_seed": 1,
+      "best_epoch": 29,
+      "epochs_run": 44,
+      "val_recall@5": 0.7416666746139526,
+      "seconds": 41.9,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 0,
+      "model_seed": 2,
+      "best_epoch": 11,
+      "epochs_run": 26,
+      "val_recall@5": 0.7166666984558105,
+      "seconds": 25.1,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 1,
+      "model_seed": 0,
+      "best_epoch": 16,
+      "epochs_run": 31,
+      "val_recall@5": 0.6583333611488342,
+      "seconds": 29.0,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 1,
+      "model_seed": 1,
+      "best_epoch": 10,
+      "epochs_run": 25,
+      "val_recall@5": 0.6458333730697632,
+      "seconds": 23.5,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 1,
+      "model_seed": 2,
+      "best_epoch": 10,
+      "epochs_run": 25,
+      "val_recall@5": 0.6333333253860474,
+      "seconds": 23.4,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 2,
+      "model_seed": 0,
+      "best_epoch": 19,
+      "epochs_run": 34,
+      "val_recall@5": 0.6625000238418579,
+      "seconds": 34.0,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 2,
+      "model_seed": 1,
+      "best_epoch": 27,
+      "epochs_run": 42,
+      "val_recall@5": 0.675000011920929,
+      "seconds": 42.0,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 2,
+      "model_seed": 2,
+      "best_epoch": 24,
+      "epochs_run": 39,
+      "val_recall@5": 0.6708333492279053,
+      "seconds": 38.4,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 3,
+      "model_seed": 0,
+      "best_epoch": 6,
+      "epochs_run": 21,
+      "val_recall@5": 0.7250000238418579,
+      "seconds": 21.8,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 3,
+      "model_seed": 1,
+      "best_epoch": 4,
+      "epochs_run": 19,
+      "val_recall@5": 0.7124999761581421,
+      "seconds": 20.8,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 3,
+      "model_seed": 2,
+      "best_epoch": 5,
+      "epochs_run": 20,
+      "val_recall@5": 0.7124999761581421,
+      "seconds": 22.8,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 4,
+      "model_seed": 0,
+      "best_epoch": 11,
+      "epochs_run": 26,
+      "val_recall@5": 0.7041667103767395,
+      "seconds": 21.4,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 4,
+      "model_seed": 1,
+      "best_epoch": 14,
+      "epochs_run": 29,
+      "val_recall@5": 0.7083333730697632,
+      "seconds": 21.9,
+      "cached": false
+    },
+    {
+      "method": "R-GCN, 3 layers",
+      "fold": 4,
+      "model_seed": 2,
+      "best_epoch": 12,
+      "epochs_run": 27,
+      "val_recall@5": 0.7291666865348816,
+      "seconds": 19.1,
+      "cached": false
+    }
+  ]
+}
