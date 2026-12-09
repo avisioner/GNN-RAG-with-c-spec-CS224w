@@ -1,5 +1,7 @@
 # Results
 
+See the [final SpecQA v2 results](../RESULTS.md) for the text and graph models.
+
 The GNN clause holdout and ablations use SpecQA v2 with 200 queries and 2,387
 text-bearing clauses. [SpecQA v2 GNN results](gnn_v2_holdout_ablations/RESULTS.md)
 
