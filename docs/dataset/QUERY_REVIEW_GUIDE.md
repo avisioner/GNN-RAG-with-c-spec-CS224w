@@ -10,7 +10,7 @@ realistic, difficult questions.
 
 Keep the original `query`, `code`, and query ID immutable in the v1 benchmark.
 Record candidate wordings separately. The current 49 candidates in
-[rewrite_review.csv](../../results/query_diagnostics/rewrite_review.csv) still
+[rewrite_review.csv](../../experiments/query_diagnostics/results/rewrite_review.csv) still
 require independent semantic review. Retrieval improvement does not establish
 equivalence or correct labels.
 

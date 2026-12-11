@@ -1,4 +1,4 @@
-# Final results on SpecQA v2
+# Final results on SpecQA
 
 The evaluation covers 200 queries and 2,387 C++23 N4950 clauses represented by
 12,581 chunks. The text baselines and graph models use the same benchmark and
@@ -28,3 +28,6 @@ training and validation, then restores the full corpus at inference.
 The full-corpus rows use the latest architecture evaluation averaged across
 three seeds. On unseen clauses, R-GCN improves Recall@10 over MLP by 1.94
 percentage points (95% paired bootstrap interval [−0.31, 4.28]).
+
+See the [results index](results/README.md) for saved rankings, run configurations
+and reproduction commands.

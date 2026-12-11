@@ -9,7 +9,7 @@ from run_experiments import METHODS, METRICS, ROOT, analyze, baseline, features
 class QueryDiagnosticTests(unittest.TestCase):
     def test_all_query_pairs_preserve_code_and_exclude_label_fields(self):
         rewrites = json.loads(Path(__file__).with_name("explicit_questions.json").read_text(encoding="utf-8"))
-        queries = baseline.read_records(ROOT / "data/benchmark/spec_benchmark_v1.jsonl")
+        queries = baseline.read_records(ROOT / "data/benchmark/pilot.jsonl")
         self.assertEqual(set(rewrites), {q["query_id"] for q in queries})
         for q in queries:
             texts = build_variants(q["query"], q["code"], rewrites[q["query_id"]])

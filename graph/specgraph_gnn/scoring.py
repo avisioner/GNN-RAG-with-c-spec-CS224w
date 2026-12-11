@@ -6,7 +6,7 @@ for BM25, BGE-small with the BGE query prefix, normalized embeddings. This adds
 the mean-over-chunks dense score, which needs the per-chunk matrix.
 
 `benchmark_scores()` re-scores the 49 benchmark questions this way
-and requires an exact match with artifacts/scores/question_scores.json.
+and requires an exact match with experiments/pilot/artifacts/scores/question_scores.json.
 """
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ class Scorer:
 
     def __init__(self, threads: int = 4, *, chunks: list[dict[str, Any]] | None = None,
                  revision: str | None = None) -> None:
+        """Prepare normalized chunk embeddings and lexical tokens in clause order."""
         self.chunks = load_corpus_v1() if chunks is None else chunks
         self.clauses = corpus_clauses(self.chunks)
         self.chunk_clause = np.array([c["clause_id"] for c in self.chunks])
@@ -50,6 +51,7 @@ class Scorer:
         self.tokens = [self.tokens[i] for i in order]
 
     def encode_queries(self, qtexts: list[str]) -> np.ndarray:
+        """Encode question text with the retrieval prompt and unit-length vectors."""
         return self.model.encode_query(qtexts, prompt=BGE_PREFIX, normalize_embeddings=True, show_progress_bar=False)
 
     def score(self, qtexts: list[str], *, exclude_clauses: set[str] | None = None,
@@ -76,6 +78,7 @@ _SCORER: Scorer | None = None
 
 
 def get_scorer() -> Scorer:
+    """Initialize the v1 scorer on first use and reuse it in this process."""
     global _SCORER
     if _SCORER is None:
         _SCORER = Scorer()
@@ -83,7 +86,7 @@ def get_scorer() -> Scorer:
 
 
 def cached_scores(qtexts: list[str], tag: str) -> dict[str, np.ndarray]:
-    """Score `qtexts`, caching the arrays under results/gnn_milestone/cache/."""
+    """Score `qtexts`, caching the arrays under experiments/pilot/results/gnn/cache/."""
     key = config_hash({"tag": tag, "texts": qtexts, "model": MODEL_NAME, "lexical": LEXICAL_MODE,
                        "prefix": BGE_PREFIX, "v": 1})
     path = CACHE_DIR / f"scores_{tag}_{key}.npz"
@@ -107,7 +110,7 @@ def benchmark_scores() -> dict[str, Any]:
     # Saved file is rounded to 7 (dense) / 6 (bm25) decimals.
     if not (np.abs(out["dense_max"] - saved["dense"]).max() < 1e-6
             and np.abs(out["bm25_max"] - saved["bm25"]).max() < 1e-5):
-        raise ValueError("Re-scored benchmark does not match artifacts/scores/question_scores.json")
+        raise ValueError("Re-scored benchmark does not match experiments/pilot/artifacts/scores/question_scores.json")
     return out
 
 

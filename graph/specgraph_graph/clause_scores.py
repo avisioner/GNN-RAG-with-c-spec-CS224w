@@ -6,7 +6,7 @@ unchanged (document_text, query_text, BM25, lexical_tokens, BGE query prefix)
 and records the raw scores. Following her collapse rule (a clause's rank is
 that of its best chunk), a clause's score is the max over its chunks.
 
-    python graph/specgraph_graph/clause_scores.py     # writes artifacts/scores/question_scores.json
+    python graph/specgraph_graph/clause_scores.py     # writes experiments/pilot/artifacts/scores/question_scores.json
 
 The cached file lets run_milestone.py run with numpy only (e.g. in Colab
 without downloading the model).
@@ -20,6 +20,7 @@ from typing import Any
 
 import numpy as np
 
+from common import PILOT_CHUNKS_PATH
 from common import BASELINE_DIR, SCORES_DIR, corpus_clauses, erica, load_benchmark, load_chunks, write_json
 
 QUERY_MODE = "question"      # Erica's reported reference input mode
@@ -37,7 +38,7 @@ def chunk_to_clause_max(chunk_scores: np.ndarray, chunk_clause: list[str], claus
 
 
 def compute_scores(model_name: str = erica.DEFAULT_EMBEDDING, threads: int = 4) -> dict[str, Any]:
-    chunks = [erica.normalize_chunk(r) for r in load_chunks()]
+    chunks = [erica.normalize_chunk(r) for r in load_chunks(PILOT_CHUNKS_PATH)]
     queries = load_benchmark()
     clauses = corpus_clauses(chunks)
     chunk_clause = [c["clause_id"] for c in chunks]

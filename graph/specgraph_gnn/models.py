@@ -22,8 +22,14 @@ MODEL_KINDS = ("mlp", "rgcn", "sage", "gat")
 
 
 class Reranker(nn.Module):
+    """Score each clause using its retrieval features and hidden representations.
+
+    The layer kind selects typed R-GCN, untyped SAGE or GAT, or an edge-free
+    MLP. The scoring head has the same structure for every variant.
+    """
     def __init__(self, kind: str, in_dim: int, hidden: int = 32, layers: int = 2,
                  num_relations: int = 1, dropout: float = 0.2, gat_heads: int = 4) -> None:
+        """Build the input projection, selected propagation layers and scalar head."""
         super().__init__()
         if kind not in MODEL_KINDS:
             raise ValueError(f"Unknown model kind {kind!r}")
@@ -65,6 +71,7 @@ class Reranker(nn.Module):
         hs = [x, h]
         for conv in self.convs:
             batch, nodes, width = h.shape
+            # Bundle query and feature columns so each sparse multiply serves the whole batch.
             flat = h.transpose(0, 1).reshape(nodes, batch * width)
             out = 0
             for adj, weight in zip(relations, conv.weight, strict=True):

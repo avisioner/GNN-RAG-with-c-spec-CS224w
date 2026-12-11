@@ -12,13 +12,15 @@ from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 BASELINE_DIR = PROJECT_ROOT / "baseline" / "specgraph_baselines"
-BASELINE_RESULTS_DIR = PROJECT_ROOT / "results" / "baseline"
+PILOT_DIR = PROJECT_ROOT / "experiments" / "pilot"
+BASELINE_RESULTS_DIR = PILOT_DIR / "results" / "baseline"
+PILOT_CHUNKS_PATH = PILOT_DIR / "artifacts" / "corpus_v1" / "chunks.jsonl"
 CHUNKS_PATH = PROJECT_ROOT / "data" / "processed" / "chunks.jsonl"
-BENCHMARK_PATH = PROJECT_ROOT / "data" / "benchmark" / "spec_benchmark_v1.jsonl"
+BENCHMARK_PATH = PROJECT_ROOT / "data" / "benchmark" / "pilot.jsonl"
 SPEC_GRAPH_PATH = PROJECT_ROOT / "data" / "graph" / "spec_graph.json"
-CLAUSE_GRAPH_PATH = PROJECT_ROOT / "artifacts" / "graph" / "clause_graph.json"
-SCORES_DIR = PROJECT_ROOT / "artifacts" / "scores"
-RESULTS_DIR = PROJECT_ROOT / "results" / "milestone"
+CLAUSE_GRAPH_PATH = PILOT_DIR / "artifacts" / "graph" / "clause_graph.json"
+SCORES_DIR = PILOT_DIR / "artifacts" / "scores"
+RESULTS_DIR = PILOT_DIR / "results" / "graph_expansion"
 
 if str(BASELINE_DIR) not in sys.path:
     sys.path.insert(0, str(BASELINE_DIR))

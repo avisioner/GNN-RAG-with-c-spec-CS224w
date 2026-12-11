@@ -31,7 +31,7 @@ class RetrievalTests(unittest.TestCase):
     def test_actual_object_stream_and_graph(self):
         root = baseline.PROJECT_ROOT
         chunks = [baseline.normalize_chunk(row) for row in baseline.read_records(root / "data/processed/chunks.jsonl")]
-        queries = baseline.read_records(root / "data/benchmark/spec_benchmark_v1.jsonl")
+        queries = baseline.read_records(root / "data/benchmark/pilot.jsonl")
         graph = json.loads((root / "data/graph/spec_graph.json").read_text(encoding="utf-8"))
         report = baseline.validate_data(chunks, queries, graph)
         self.assertGreater(report["chunks"], report["clauses"])
@@ -134,10 +134,10 @@ class RetrievalTests(unittest.TestCase):
 
     def test_operator_gloss_inputs_match_frozen_diagnostic_for_all_queries(self):
         root = baseline.PROJECT_ROOT
-        path = root / "results/query_diagnostics/query_inputs.jsonl"
+        path = root / "experiments/query_diagnostics/results/query_inputs.jsonl"
         expected = {r["query_id"]: r["text"] for r in baseline.read_records(path)
                     if r["variant"] == "operator_gloss"}
-        queries = baseline.read_records(root / "data/benchmark/spec_benchmark_v1.jsonl")
+        queries = baseline.read_records(root / "data/benchmark/pilot.jsonl")
         self.assertEqual(set(expected), {q["query_id"] for q in queries})
         for q in queries:
             with self.subTest(query=q["query_id"]):

@@ -4,12 +4,12 @@ This experiment asks whether query representation, rather than only retrieval
 architecture, explains some of the current benchmark results. It leaves the
 canonical dataset and the graph milestone outputs unchanged.
 
-Start with [findings and dataset decisions](../../results/query_diagnostics/README.md),
-then the [full paired report](../../results/query_diagnostics/RESULTS.md).
+Start with [findings and dataset decisions](results/README.md),
+then the [full paired report](results/RESULTS.md).
 
 The glossary condition is now available through the normal baseline CLI. A
 fresh execution matches all 49 Top-50 rankings for each text method; see
-[integration results](../../results/baseline/operator_gloss/RESULTS.md).
+[integration results](../pilot/results/baseline/operator_gloss/RESULTS.md).
 The [dataset review guide](../../docs/dataset/QUERY_REVIEW_GUIDE.md) proposes
 independent review and the next controlled wording experiment.
 
@@ -78,7 +78,7 @@ Verify the saved production glossary run without models:
 
 ## Outputs
 
-Results are written only under `results/query_diagnostics/`:
+Results are written only under `experiments/query_diagnostics/results/`:
 
 | File | Purpose |
 | --- | --- |

@@ -18,6 +18,9 @@ import numpy as np
 
 from clause_graph import DEFAULT_EDGE_TYPES, adjacency
 
+GRAPHEXP_DEFAULTS = {"seed_k": 5, "hops": 1, "lam": 0.5, "edge_types": DEFAULT_EDGE_TYPES}
+RRF_K, CANDIDATE_K = 60, 50
+
 
 def minmax(x: np.ndarray) -> np.ndarray:
     """Scale to [0, 1]; a constant vector maps to all zeros."""
@@ -41,6 +44,15 @@ def top_k_indices(scores: np.ndarray, k: int) -> list[int]:
     (score desc, clause ID asc) ordering.
     """
     return sorted(range(len(scores)), key=lambda i: (-float(scores[i]), i))[:k]
+
+
+def rrf_scores(bm25: np.ndarray, dense: np.ndarray, ids: list[str], dense_weight: float) -> np.ndarray:
+    """Fuse the top 50 clauses per score vector and return scores in original clause order."""
+    out = np.zeros(len(ids))
+    for scores, w in ((bm25, 1.0), (dense, dense_weight)):
+        for r, i in enumerate(top_k_indices(scores, CANDIDATE_K), start=1):
+            out[i] += w / (RRF_K + r)
+    return out
 
 
 def graph_expand(dense_scores: np.ndarray, graph: dict[str, Any] | np.ndarray, seed_k: int = 5,

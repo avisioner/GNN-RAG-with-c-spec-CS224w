@@ -28,6 +28,7 @@ CACHE_VERSION = 2
 
 @dataclass(frozen=True)
 class TrainConfig:
+    """Hyperparameters for one model fit, including the relation set for its graph."""
     kind: str
     relation_set: str
     hidden: int = 32
@@ -42,6 +43,7 @@ class TrainConfig:
 
 
 def set_seed(seed: int) -> None:
+    """Seed Python, NumPy and PyTorch for a single run."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -57,6 +59,7 @@ def tile_edges(edge_index: np.ndarray, edge_type: np.ndarray, n_nodes: int, copi
 
 
 def gold_mask(golds: list[list[int]], n_nodes: int) -> np.ndarray:
+    """Convert gold clause column indices into a float mask of shape [queries, clauses]."""
     m = np.zeros((len(golds), n_nodes), dtype=np.float32)
     for i, g in enumerate(golds):
         m[i, g] = 1.0
@@ -71,20 +74,24 @@ def recall_at_k(scores: np.ndarray, gold: np.ndarray, k: int = 5) -> float:
 
 
 class Batcher:
+    """Reuse a graph buffer across batches of independent query features."""
     def __init__(self, edge_index: np.ndarray, edge_type: np.ndarray, n_nodes: int, max_batch: int,
                  num_shared_relations: int = 0) -> None:
+        """Precompute tiled edges or incoming-neighbor means for each shared relation."""
         self.e, self.max_batch = edge_index.shape[1], max_batch
         self.relations = []
         for r in range(num_shared_relations):
             src, dst = edge_index[:, edge_type == r]
             counts = np.bincount(dst, minlength=n_nodes)
             values = torch.from_numpy((1.0 / counts[dst]).astype(np.float32))
+            # Rows receive messages from source columns and average incoming neighbors.
             adj = torch.sparse_coo_tensor(np.array([dst, src]), values, (n_nodes, n_nodes))
             self.relations.append(adj.coalesce().to_sparse_csr())
         if not self.relations:
             self.ei, self.et = tile_edges(edge_index, edge_type, n_nodes, max_batch)
 
     def forward(self, model: Reranker, x: torch.Tensor) -> torch.Tensor:
+        """Return [queries, clauses] logits for a batch with shape [queries, clauses, features]."""
         b, n, width = x.shape
         if b > self.max_batch:
             raise ValueError("batch larger than the graph buffer")
@@ -94,6 +101,7 @@ class Batcher:
 
 
 def predict(model: Reranker, x: np.ndarray, batcher: Batcher, batch: int = 256) -> np.ndarray:
+    """Return clause logits in input query order, with dropout and gradients disabled."""
     model.eval()
     out = []
     with torch.no_grad():
@@ -104,6 +112,7 @@ def predict(model: Reranker, x: np.ndarray, batcher: Batcher, batch: int = 256) 
 
 
 def fingerprint(*arrays: np.ndarray) -> str:
+    """Hash array contents and shapes for the prediction cache key."""
     h = hashlib.sha256()
     for a in arrays:
         h.update(np.ascontiguousarray(a).tobytes())

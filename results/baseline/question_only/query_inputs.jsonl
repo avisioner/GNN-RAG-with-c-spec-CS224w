@@ -1,0 +1,200 @@
+{"query_id": "specqa-001", "text": "May prefix ++ be applied to a bool?"}
+{"query_id": "specqa-002", "text": "May postfix ++ be applied to an unscoped enumeration?"}
+{"query_id": "specqa-003", "text": "What happens when the same scalar is post-incremented on both sides of an addition?"}
+{"query_id": "specqa-004", "text": "What happens when the same scalar is pre-incremented on both sides of an addition?"}
+{"query_id": "specqa-005", "text": "What is the behavior of assigning a scalar the result of its own postfix increment?"}
+{"query_id": "specqa-006", "text": "What is the behavior of post-incrementing a scalar twice as the two operands of a comma expression?"}
+{"query_id": "specqa-007", "text": "What is the behavior of assigning a scalar the logical-and of its postfix increment and a later read of that scalar?"}
+{"query_id": "specqa-008", "text": "Does the assignment in the right operand of || happen when the left operand is true?"}
+{"query_id": "specqa-009", "text": "Does a conditional expression evaluate both a prefix increment in one branch and a postfix increment of the same scalar in the other?"}
+{"query_id": "specqa-010", "text": "What is the behavior of assigning to the same scalar in both arguments of a function call?"}
+{"query_id": "specqa-011", "text": "What happens when the same scalar is compound-assigned on both sides of an addition?"}
+{"query_id": "specqa-012", "text": "What happens when each operand of an addition is a comma expression that modifies the same scalar?"}
+{"query_id": "specqa-013", "text": "What is the behavior of post-incrementing the same scalar in both arguments of a function call?"}
+{"query_id": "specqa-014", "text": "What is the behavior of postfix-decrementing a scalar in one argument of a function call and post-incrementing it in the other?"}
+{"query_id": "specqa-015", "text": "What is the behavior of post-incrementing a scalar in both operands of && and assigning the result to a different scalar?"}
+{"query_id": "specqa-016", "text": "What is the behavior of post-incrementing a scalar in both operands of || and assigning the result to a different scalar?"}
+{"query_id": "specqa-017", "text": "What is the behavior of post-incrementing a scalar in the condition and in a branch of a conditional expression whose result is assigned?"}
+{"query_id": "specqa-018", "text": "Is a postfix increment sequenced before a later addition that reads the same scalar when the two are joined by the comma operator?"}
+{"query_id": "specqa-019", "text": "What is the behavior of passing the postfix increment of a scalar to a function and assigning the call result back to that scalar?"}
+{"query_id": "specqa-020", "text": "What is the behavior of post-incrementing a scalar in the condition and in both branches of a conditional expression?"}
+{"query_id": "specqa-021", "text": "Is a negative shift count undefined?"}
+{"query_id": "specqa-022", "text": "Is a shift count greater than or equal to the width of the promoted left operand undefined?"}
+{"query_id": "specqa-023", "text": "What is the behavior of left-shifting a negative signed operand?"}
+{"query_id": "specqa-024", "text": "May prefix ++ be applied to the result of another prefix ++?"}
+{"query_id": "specqa-025", "text": "Is the result of postfix ++ a prvalue?"}
+{"query_id": "specqa-026", "text": "Is the postfix-expression of a subscript sequenced before the index when the pointer operand is written on the right?"}
+{"query_id": "specqa-027", "text": "Does the assignment in the right operand of && happen when the left operand is false?"}
+{"query_id": "specqa-028", "text": "Is a prefix increment in the unselected branch of a conditional expression evaluated?"}
+{"query_id": "specqa-029", "text": "Is the left operand of a built-in shift sequenced before the right operand?"}
+{"query_id": "specqa-030", "text": "Is the array operand of a built-in subscript sequenced before the index?"}
+{"query_id": "specqa-031", "text": "Is the right operand of assignment sequenced before the left operand?"}
+{"query_id": "specqa-032", "text": "Do the inner and outer assignments to the same scalar conflict?"}
+{"query_id": "specqa-033", "text": "What is the behavior of assigning a scalar the result of its own prefix increment?"}
+{"query_id": "specqa-034", "text": "What is the behavior of assigning a scalar the result of its own prefix decrement?"}
+{"query_id": "specqa-035", "text": "Do the two postfix increments of the same pointer conflict?"}
+{"query_id": "specqa-036", "text": "When operator<< is overloaded as a member function, is the left operand sequenced before the right operand?"}
+{"query_id": "specqa-037", "text": "When both operands of && are evaluated, is a postfix increment on the left sequenced before a postfix increment of the same scalar on the right?"}
+{"query_id": "specqa-038", "text": "Is a postfix increment in the condition of a conditional expression sequenced before a postfix increment in the selected branch?"}
+{"query_id": "specqa-039", "text": "Is the left operand of a comma expression sequenced before the right when each operand assigns a postfix increment of the same scalar?"}
+{"query_id": "specqa-040", "text": "Is the expression that selects the function to call sequenced before the argument expression?"}
+{"query_id": "specqa-041", "text": "When the comma operator is overloaded, is the left operand sequenced before the right?"}
+{"query_id": "specqa-042", "text": "May the result of a prefix increment be the left operand of an assignment?"}
+{"query_id": "specqa-043", "text": "When a comma expression selects the function to call, is its left operand sequenced before the call argument?"}
+{"query_id": "specqa-044", "text": "When the left operand of || is false, is a postfix increment on the left sequenced before a postfix increment of the same scalar on the right?"}
+{"query_id": "specqa-045", "text": "What is the behavior of assigning a class member the result of its own postfix increment?"}
+{"query_id": "specqa-046", "text": "What is the behavior of assigning from a subscript whose index post-increments the same scalar?"}
+{"query_id": "specqa-047", "text": "What is the behavior of prefix-incrementing a scalar in the subscript on the left of an assignment and prefix-decrementing it in the subscript on the right?"}
+{"query_id": "specqa-048", "text": "What is the behavior of post-incrementing a scalar on both sides of a shift?"}
+{"query_id": "specqa-049", "text": "What is the behavior of post-incrementing a scalar in both subscripts of a multidimensional array access?"}
+{"query_id": "specqa-050", "text": "May a dynamic allocation expression allocate an object of a class type whose allocation function is deleted?"}
+{"query_id": "specqa-051", "text": "When taking the address of an overloaded function name that has both a function template and a non-template overload, which one initializes a matching function pointer?"}
+{"query_id": "specqa-052", "text": "In a return statement, does returning a converted local static int from a function returning const double& bind the return reference to a temporary?"}
+{"query_id": "specqa-053", "text": "Are macros in a #line preprocessing directive expanded before determining the line number and filename?"}
+{"query_id": "specqa-054", "text": "May a non-constexpr function call be used as the condition of a static_assert declaration?"}
+{"query_id": "specqa-055", "text": "May an out-of-line constructor definition enclose the qualified constructor declarator in parentheses?"}
+{"query_id": "specqa-056", "text": "May a template parameter be given a default argument in two declarations of the same class template in the same scope?"}
+{"query_id": "specqa-057", "text": "May a single switch statement contain two default labels?"}
+{"query_id": "specqa-058", "text": "For a non-member operator~ taking a class type convertible from any template type, is ~E::e viable for a scoped enumeration with no implicit conversion?"}
+{"query_id": "specqa-059", "text": "Is __STDCPP_DEFAULT_NEW_ALIGNMENT__ predefined as a positive integer constant available to #if directives?"}
+{"query_id": "specqa-060", "text": "Inside a class template constructor, can a const int initialized from a non-type template parameter be used as a template argument?"}
+{"query_id": "specqa-061", "text": "May an explicit specialization of a function template be defined as deleted after it was already declared non-deleted?"}
+{"query_id": "specqa-062", "text": "May a custom global operator new be declared in an inline namespace?"}
+{"query_id": "specqa-063", "text": "Do two extern \"C\" function declarations with the same name in different namespaces declare the same entity?"}
+{"query_id": "specqa-064", "text": "May a defaulted equality operator be declared as a const member function taking a const lvalue reference?"}
+{"query_id": "specqa-065", "text": "In a block, is T(*g)(double(3)) disambiguated as a pointer declaration initialized with double(3) rather than a function declaration?"}
+{"query_id": "specqa-066", "text": "When a user-defined string literal suffix has an overload for const char* only, is applying it to a wide L\"foo\" literal ill-formed?"}
+{"query_id": "specqa-067", "text": "May a class with a user-declared two-argument constructor be initialized from a single-element braced-init-list as an aggregate?"}
+{"query_id": "specqa-068", "text": "May a class template declare a data member with the same identifier as its template parameter?"}
+{"query_id": "specqa-069", "text": "May an exception handler catch an abstract class type by value?"}
+{"query_id": "specqa-070", "text": "Does the unary _Pragma operator require a single parenthesized string-literal token?"}
+{"query_id": "specqa-071", "text": "For a function template call foo(0) with fundamental type int, does argument-dependent lookup find an overload declared after the template definition?"}
+{"query_id": "specqa-072", "text": "Does implicitly instantiating a class template specialization instantiate the enumerators of a member scoped enumeration before the enumeration is referenced?"}
+{"query_id": "specqa-073", "text": "Can a conversion function template whose return type is a dependent nested type via identity<T>::type be deduced during user-defined conversion?"}
+{"query_id": "specqa-074", "text": "What happens when a function uses co_await without std::coroutine_traits being declared in scope?"}
+{"query_id": "specqa-075", "text": "May the inline specifier be applied to a class definition that declares no variable?"}
+{"query_id": "specqa-076", "text": "When a type-constraint in a template-parameter-list fails for a function template, is the trailing requires-clause substituted?"}
+{"query_id": "specqa-077", "text": "Do digit separators in integer and floating-point literals affect the value or base of the literal?"}
+{"query_id": "specqa-078", "text": "For a trailing function parameter pack, is each call argument deduced independently against the pack pattern?"}
+{"query_id": "specqa-079", "text": "May sizeof be applied directly to a bit-field member access expression?"}
+{"query_id": "specqa-080", "text": "When two stringized macro parameters are adjacent in a replacement list, are the resulting string literals concatenated?"}
+{"query_id": "specqa-081", "text": "Can a reference to an array bind directly to the result of a user-defined conversion function returning a reference to that array?"}
+{"query_id": "specqa-082", "text": "Is applying postfix ++ to a functional-notation cast expression int(a)++ well-formed?"}
+{"query_id": "specqa-083", "text": "Does an unconditionally self-recursive function with no base case compile as a syntactically valid function definition?"}
+{"query_id": "specqa-084", "text": "May an explicit specialization of a member class be defined after a pointer to the enclosing class template specialization is declared?"}
+{"query_id": "specqa-085", "text": "May a noexcept-specifier contain an expression that is not a constant expression?"}
+{"query_id": "specqa-086", "text": "May a variable declared in the condition of an if statement be redeclared in the immediately controlled substatement?"}
+{"query_id": "specqa-087", "text": "May an opaque enum declaration use a qualified nested-name-specifier outside of an explicit template specialization?"}
+{"query_id": "specqa-088", "text": "Can a non-type template parameter have pointer, reference, or function pointer type?"}
+{"query_id": "specqa-089", "text": "When overloading static void foo(const T&) and static void foo(T&&), is foo(T&&) selected and instantiated for an empty braced initializer foo({})?"}
+{"query_id": "specqa-090", "text": "May a non-static non-thread_local local variable inside a function be declared with the constinit specifier?"}
+{"query_id": "specqa-091", "text": "When naming a member class template specialization inside a dependent qualified type, are both typename and the template disambiguator required?"}
+{"query_id": "specqa-092", "text": "May a default member initializer in a local class bind a reference member to a non-static automatic variable of the enclosing function?"}
+{"query_id": "specqa-093", "text": "Can a range-based for statement iterate over an expression of type int when no begin/end exist?"}
+{"query_id": "specqa-094", "text": "May a pointer to member of a base class be implicitly converted to a pointer to member of a privately derived class?"}
+{"query_id": "specqa-095", "text": "Can template argument deduction deduce T for parameter X<const T> when the call argument has type X<volatile int>?"}
+{"query_id": "specqa-096", "text": "May an explicit conversion function operator X() be used in copy-initialization X x3 = y?"}
+{"query_id": "specqa-097", "text": "Does a goto label share the same identifier namespace as local variables, allowing a local int end and a label end: in the same function?"}
+{"query_id": "specqa-098", "text": "Do ordinary, wide, UTF-16, and UTF-32 character literals have distinct types char, wchar_t, char16_t, and char32_t?"}
+{"query_id": "specqa-099", "text": "May an explicitly defaulted copy assignment operator be declared with return type void instead of A&?"}
+{"query_id": "specqa-100", "text": "Can a class template partial specialization constrain a placeholder non-type template parameter with a concept?"}
+{"query_id": "specqa-101", "text": "Does redeclaring an if-condition variable inside the else branch of the same if statement make the program ill-formed?"}
+{"query_id": "specqa-102", "text": "In an attribute-specifier with a using attribute-namespace prefix, may an individual attribute inside the list also specify a scope prefix?"}
+{"query_id": "specqa-103", "text": "When two classes Y and Z are mutually convertible via converting constructors and both operator-(Y, Y) and operator-(Z, Z) exist, is y - z ambiguous?"}
+{"query_id": "specqa-104", "text": "If two base classes independently override a virtual function from a shared virtual base class and the most-derived class does not override it, is the class definition ill-formed?"}
+{"query_id": "specqa-105", "text": "Between make_range(T* const, bool) and make_range(T&, long), which overload is selected when passing a const char*& lvalue and a bool?"}
+{"query_id": "specqa-106", "text": "Between two function templates constrained by C1<T> and by C1<T> && sizeof(T) <= 10, does partial ordering select the more constrained template for int?"}
+{"query_id": "specqa-107", "text": "Can a static const union or struct containing a union with a first non-volatile int member and a second volatile int member be constant-initialized with {0}?"}
+{"query_id": "specqa-108", "text": "May an abbreviated function template using an auto parameter be declared with extern \"C\" language linkage?"}
+{"query_id": "specqa-109", "text": "Can a non-noexcept function g() convert via a standard function pointer conversion to a parameter of type void() noexcept?"}
+{"query_id": "specqa-110", "text": "May a function parameter of rvalue reference to an abstract class A&& be initialized from a braced initializer {} that would create a temporary of type A?"}
+{"query_id": "specqa-111", "text": "What is the promoted type of unary + applied to a char16_t character literal u'a' on a target where int is 32-bit?"}
+{"query_id": "specqa-112", "text": "Is leading horizontal whitespace before tokens on the first line of a translation unit permitted?"}
+{"query_id": "specqa-113", "text": "Are invalid preprocessing tokens inside a skipped #if 0 conditional inclusion block ignored without causing an error?"}
+{"query_id": "specqa-114", "text": "Does chained ## token pasting in an object-like macro concatenate bar, baz, and 123 into a single identifier token?"}
+{"query_id": "specqa-115", "text": "After an #undef directive removes a macro definition, can that identifier be used as an ordinary variable name?"}
+{"query_id": "specqa-116", "text": "May an unnamed struct defined in a typedef declaration contain a non-C-compatible member function when given a typedef name for linkage purposes?"}
+{"query_id": "specqa-117", "text": "Does an unbraced declaration inside the body of a do-while statement inhabit its own substatement scope distinct from the enclosing function block?"}
+{"query_id": "specqa-118", "text": "Is redefining an object-like macro with a non-identical replacement list without an intervening #undef ill-formed?"}
+{"query_id": "specqa-119", "text": "Can the boolean literals false and true be used as constant initializers for enumerators?"}
+{"query_id": "specqa-120", "text": "Must a customization point object have a semiregular type, so that it is copyable and default-initializable?"}
+{"query_id": "specqa-121", "text": "May unique_ptr::swap exchange two pointers when the deleter is nothrow swappable?"}
+{"query_id": "specqa-122", "text": "Is alignment_of a unary type trait whose base characteristic is integral_constant of size_t?"}
+{"query_id": "specqa-123", "text": "Is formatting a user type ill-formed when its formatter's format function is not const?"}
+{"query_id": "specqa-124", "text": "May basic_string::resize_and_overwrite take an operation that returns the new length as size_t?"}
+{"query_id": "specqa-125", "text": "Is forward_list::remove_if ill-formed when the predicate's call operator returns void?"}
+{"query_id": "specqa-126", "text": "What happens when ranges::advance is called with a negative distance on an iterator that is not bidirectional?"}
+{"query_id": "specqa-127", "text": "May discrete_distribution be constructed from a pair of input iterators that supply the weights?"}
+{"query_id": "specqa-128", "text": "May a chrono duration be formatted with the %q conversion specifier?"}
+{"query_id": "specqa-129", "text": "Is use_facet ill-formed when the facet type has no static locale::id member?"}
+{"query_id": "specqa-130", "text": "May regex_match be called with the ECMAScript grammar and the match_not_bol flag?"}
+{"query_id": "specqa-131", "text": "May a shared_lock be constructed from a mutex and an absolute time point when the mutex provides try_lock_shared_until?"}
+{"query_id": "specqa-132", "text": "Is compare_strong_order_fallback ill-formed when the argument type's equality and less-than operators return void?"}
+{"query_id": "specqa-133", "text": "Does the swappable concept hold for a type that is move constructible and assignable from an rvalue of itself?"}
+{"query_id": "specqa-134", "text": "Is a shared_ptr constructor ill-formed when the pointer type derives from enable_shared_from_this but is not implicitly convertible to the shared_ptr element type?"}
+{"query_id": "specqa-135", "text": "Is naming invoke_result_t ill-formed when INVOKE with those arguments is not a well-formed expression?"}
+{"query_id": "specqa-136", "text": "Is make_format_args ill-formed when the argument's formatter is not copy constructible?"}
+{"query_id": "specqa-137", "text": "Is a basic_string_view iterator constructor ill-formed when the iterators are not contiguous?"}
+{"query_id": "specqa-138", "text": "May an mdspan be constructed from a data handle and an extent using the default accessor?"}
+{"query_id": "specqa-139", "text": "Is ranges::distance on a sized range equal to the range's size?"}
+{"query_id": "specqa-140", "text": "Is the iterator of a chunk_by view over a bidirectional range itself a bidirectional iterator?"}
+{"query_id": "specqa-141", "text": "May sample copy from a forward population iterator into an output iterator?"}
+{"query_id": "specqa-142", "text": "May seed_seq be constructed from a pair of input iterators?"}
+{"query_id": "specqa-143", "text": "Does file_clock::to_sys return a sys_time time point?"}
+{"query_id": "specqa-144", "text": "May a locale be constructed from two locales and the ctype category?"}
+{"query_id": "specqa-145", "text": "Is a call to a function constrained on integral well-formed when the argument is an int?"}
+{"query_id": "specqa-146", "text": "Does source_location meet the default-constructible, copy-constructible, and copy-assignable requirements?"}
+{"query_id": "specqa-147", "text": "Is ptrdiff_t a signed integer type that can represent a subscript difference?"}
+{"query_id": "specqa-148", "text": "May allocate_shared construct an object with an allocator that meets the allocator requirements?"}
+{"query_id": "specqa-149", "text": "Is hash<unique_ptr<int>> invocable when hash of the pointer type is enabled?"}
+{"query_id": "specqa-150", "text": "May a tuple be constructed with allocator_arg followed by an allocator?"}
+{"query_id": "specqa-151", "text": "Is pmr::polymorphic_allocator<int> copy constructible?"}
+{"query_id": "specqa-152", "text": "Is expected::and_then ill-formed when the callable returns int rather than a specialization of expected?"}
+{"query_id": "specqa-153", "text": "Is expected<void>::and_then ill-formed when the callable returns int rather than a specialization of expected?"}
+{"query_id": "specqa-154", "text": "Is std::format ill-formed when the format string is an int rather than a type convertible to string_view?"}
+{"query_id": "specqa-155", "text": "May an int be formatted with the d specifier?"}
+{"query_id": "specqa-156", "text": "Is formatting a vector of int with the s specifier ill-formed?"}
+{"query_id": "specqa-157", "text": "May bind_front bind a leading argument to a function?"}
+{"query_id": "specqa-158", "text": "May a string_view be inserted into an ostream?"}
+{"query_id": "specqa-159", "text": "Is a string_view iterator a contiguous iterator?"}
+{"query_id": "specqa-160", "text": "Is basic_string::append ill-formed when the iterator type is not an input iterator?"}
+{"query_id": "specqa-161", "text": "Is basic_string::assign ill-formed when the iterator type is not an input iterator?"}
+{"query_id": "specqa-162", "text": "May a basic_string be constructed from a pair of character iterators?"}
+{"query_id": "specqa-163", "text": "May a layout_left mapping be called with an index that is inside its extents?"}
+{"query_id": "specqa-164", "text": "Does layout_left::mapping name layout_left as its layout_type?"}
+{"query_id": "specqa-165", "text": "May a layout_right mapping be called with an index that is inside its extents?"}
+{"query_id": "specqa-166", "text": "May a layout_stride mapping be constructed from a layout_left mapping of the same extents?"}
+{"query_id": "specqa-167", "text": "May a layout_stride mapping be compared for equality with a layout_left mapping of the same extents?"}
+{"query_id": "specqa-168", "text": "Does a layout_right mapping model copyable and equality_comparable?"}
+{"query_id": "specqa-169", "text": "May two counted iterators that refer to the same array be compared for equality?"}
+{"query_id": "specqa-170", "text": "May a counted iterator be advanced by an offset that stays within its count?"}
+{"query_id": "specqa-171", "text": "Is assignment of a move_iterator ill-formed when the source iterator is not assignable to the target iterator?"}
+{"query_id": "specqa-172", "text": "Is move_iterator ill-formed when its template argument is int rather than an input iterator?"}
+{"query_id": "specqa-173", "text": "May ranges::begin be called on a vector?"}
+{"query_id": "specqa-174", "text": "May ranges::end be called on a vector?"}
+{"query_id": "specqa-175", "text": "May ranges::rbegin be called on a vector?"}
+{"query_id": "specqa-176", "text": "May ranges::rend be called on a vector?"}
+{"query_id": "specqa-177", "text": "May shuffle reorder a vector using mt19937 as its uniform random bit generator?"}
+{"query_id": "specqa-178", "text": "May shift_left be called on a pair of bidirectional iterators?"}
+{"query_id": "specqa-179", "text": "May partial_sort_copy write into a range whose elements are assignable from the input values?"}
+{"query_id": "specqa-180", "text": "May iota fill a vector of int?"}
+{"query_id": "specqa-181", "text": "Does system_clock::now return a system_clock time_point?"}
+{"query_id": "specqa-182", "text": "Is a system_clock duration equality comparable and copyable?"}
+{"query_id": "specqa-183", "text": "May filesystem::absolute be called on a path?"}
+{"query_id": "specqa-184", "text": "May filesystem::copy be called with a single copy_options enumerator?"}
+{"query_id": "specqa-185", "text": "May a filesystem path be constructed from a basic_string?"}
+{"query_id": "specqa-186", "text": "May an integer be extracted from an istream with operator>>?"}
+{"query_id": "specqa-187", "text": "May filebuf::pubimbue be called with the classic locale?"}
+{"query_id": "specqa-188", "text": "May match_results::format build a string after a successful match?"}
+{"query_id": "specqa-189", "text": "May a match_results object be copy constructed?"}
+{"query_id": "specqa-190", "text": "May a unique_lock be constructed from a mutex?"}
+{"query_id": "specqa-191", "text": "May unique_lock::lock be called after the lock was constructed with defer_lock?"}
+{"query_id": "specqa-192", "text": "May shared_future::wait_for be called with a duration?"}
+{"query_id": "specqa-193", "text": "May future::wait_until be called with a time point?"}
+{"query_id": "specqa-194", "text": "May barrier::arrive_and_wait be called on a barrier whose expected count is one?"}
+{"query_id": "specqa-195", "text": "May a lock_guard be constructed from a mutex?"}
+{"query_id": "specqa-196", "text": "May a character be written through the iterator returned by format_context::out?"}
+{"query_id": "specqa-197", "text": "May a span of non-const int be constructed from a vector lvalue?"}
+{"query_id": "specqa-198", "text": "May operator+ be applied to a reverse_iterator over a random-access iterator?"}
+{"query_id": "specqa-199", "text": "May std::print format an int?"}
+{"query_id": "specqa-200", "text": "May std::async launch a function and return a future?"}

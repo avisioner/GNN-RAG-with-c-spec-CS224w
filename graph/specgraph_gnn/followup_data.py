@@ -1,4 +1,4 @@
-"""Inputs and clause-disjoint splits for the v2 GNN experiments."""
+"""Inputs and clause-disjoint splits for the SpecQA GNN experiments."""
 from __future__ import annotations
 
 import os
@@ -9,17 +9,18 @@ from typing import Any
 import numpy as np
 
 from gnn_common import PROJECT_ROOT, config_hash, corpus_clauses, erica, graph_common, load_benchmark, load_chunks, sha256
-from run_gnn import N_FOLDS, stratified_folds, val_fold
+from splits import N_FOLDS, stratified_folds, val_fold
 from scoring import BGE_PREFIX, LEXICAL_MODE, MODEL_NAME, Scorer
 
-BENCHMARK_PATH = PROJECT_ROOT / "data" / "benchmark" / "spec_benchmark_v2.jsonl"
-OUT_DIR = PROJECT_ROOT / "results" / "gnn_v2_holdout_ablations"
+BENCHMARK_PATH = PROJECT_ROOT / "data" / "benchmark" / "spec_benchmark.jsonl"
+OUT_DIR = PROJECT_ROOT / "experiments" / "reproductions" / "gnn_holdout_ablations"
 EMBEDDING_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
 QUERY_MODE = "question"
 
 
 @dataclass(frozen=True)
 class Fold:
+    """Query row indices, held-out clause IDs and eligible fit/validation rows for one fold."""
     train: np.ndarray
     val: np.ndarray
     test: np.ndarray
@@ -29,6 +30,7 @@ class Fold:
 
 
 def make_folds(queries: list[dict[str, Any]]) -> list[Fold]:
+    """Build query splits and filter fit/validation rows that cite any test gold clause."""
     assignment = stratified_folds(queries)
     labels = np.array([assignment[q["query_id"]] for q in queries])
     folds = []
@@ -45,6 +47,7 @@ def make_folds(queries: list[dict[str, Any]]) -> list[Fold]:
 
 
 def load_inputs() -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """Load v2 inputs and validate the clause IDs shared by the benchmark, corpus and graph."""
     chunks = [erica.normalize_chunk(c) for c in load_chunks()]
     queries = load_benchmark(BENCHMARK_PATH)
     ids = set(corpus_clauses(chunks))
@@ -66,12 +69,18 @@ def load_inputs() -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str,
 
 
 def reference_graph(nodes: list[dict[str, Any]], pairs: set[tuple[str, str]]) -> dict[str, Any]:
+    """Serialize directed citation pairs in stable order against the supplied nodes."""
     return {"nodes": nodes, "edges": [{"source": s, "target": t, "edge_type": "references"}
                                       for s, t in sorted(pairs)]}
 
 
 def score_inputs(chunks: list[dict[str, Any]], queries: list[dict[str, Any]], folds: list[Fold], cache_dir: Path,
                  threads: int) -> tuple[dict[str, np.ndarray], list[dict[str, np.ndarray]]]:
+    """Load or compute full and fold-restricted clause score matrices.
+
+    Restricted rows are ordered as clean training followed by clean validation.
+    Their columns are the sorted clause IDs after removing the fold's held-out IDs.
+    """
     key = config_hash({"corpus": sha256(graph_common.CHUNKS_PATH), "benchmark": sha256(BENCHMARK_PATH),
                        "splits": [(sorted(f.held_out), f.clean_train.tolist(), f.clean_val.tolist()) for f in folds],
                        "mode": QUERY_MODE, "lexical": LEXICAL_MODE, "model": MODEL_NAME,

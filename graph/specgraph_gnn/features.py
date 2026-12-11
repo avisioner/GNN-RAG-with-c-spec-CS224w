@@ -56,6 +56,7 @@ def reciprocal_rank(x: np.ndarray) -> np.ndarray:
 
 
 def log_degree_feature(adj: np.ndarray) -> np.ndarray:
+    """Return one standardized log-degree value per clause in adjacency order."""
     d = np.log1p(adj.sum(axis=1))
     return (d - d.mean()) / max(d.std(), EPS)
 
@@ -100,6 +101,7 @@ def build_relations(graph: dict[str, Any], relation_set: Sequence[tuple[str, str
 
 
 def edge_types_of(relation_set: Sequence[tuple[str, str]]) -> tuple[str, ...]:
+    """Return relation edge types in first-occurrence order, ignoring direction."""
     return tuple(dict.fromkeys(t for t, _ in relation_set))
 
 

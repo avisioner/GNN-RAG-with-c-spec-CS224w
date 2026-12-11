@@ -9,7 +9,7 @@ Edge types (all between corpus clauses, self-loops removed):
   references_general  A cites an out-of-corpus section T whose text is corpus clause `T.general`.
                       Variant only.
 
-    python graph/specgraph_graph/clause_graph.py      # writes artifacts/graph/clause_graph.json
+    python graph/specgraph_graph/clause_graph.py      # writes experiments/pilot/artifacts/graph/clause_graph.json
 
 Teammates: `from clause_graph import load_clause_graph`.
 """
@@ -22,6 +22,7 @@ from typing import Any, Iterable
 
 import numpy as np
 
+from common import PILOT_CHUNKS_PATH
 from common import CLAUSE_GRAPH_PATH, corpus_clauses, load_chunks, norm_id, write_json
 
 EDGE_TYPES = ("references", "parent", "sibling", "references_plain", "references_general")
@@ -180,7 +181,7 @@ def load_clause_graph(path: Path = CLAUSE_GRAPH_PATH) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    g = build_clause_graph(load_chunks())
+    g = build_clause_graph(load_chunks(PILOT_CHUNKS_PATH))
     save_clause_graph(g)
     s = graph_stats(g)
     print(f"Wrote {CLAUSE_GRAPH_PATH}")

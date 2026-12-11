@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 import unittest
@@ -15,6 +16,9 @@ import urllib.error
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_pipeline as pipe  # noqa: E402
+
+
+requires_clang = unittest.skipUnless(shutil.which(pipe.DEFAULT_COMPILER), "clang++ is required")
 
 
 class TestGenerationPipeline(unittest.TestCase):
@@ -34,6 +38,7 @@ class TestGenerationPipeline(unittest.TestCase):
         schema_keys = list(pipe.RESPONSE_JSON_SCHEMA["properties"].keys())
         self.assertLess(schema_keys.index("rationale"), schema_keys.index("expected_compile_result"))
 
+    @requires_clang
     def test_real_compiler_pass_and_fail(self) -> None:
         pass_res = pipe.compile_cpp23("int f(int x) { return x + 1; }")
         fail_res = pipe.compile_cpp23("void g() { bool b = true; ++b; }")
@@ -93,6 +98,7 @@ class TestGenerationPipeline(unittest.TestCase):
         self.assertEqual(seen_bodies[1]["format"], "json")
         self.assertEqual(parsed["expected_compile_result"], "fail")
 
+    @requires_clang
     def test_end_to_end_mock_disagree_subset(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "out"
@@ -125,6 +131,7 @@ class TestGenerationPipeline(unittest.TestCase):
             lines = (out_dir / "generations.jsonl").read_text(encoding="utf-8").splitlines()
             self.assertEqual(len(lines), 19 * 2)
 
+    @requires_clang
     def test_baseline_ranked_results_loader_and_multi_method_comparison(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
@@ -174,7 +181,31 @@ class TestGenerationPipeline(unittest.TestCase):
             self.assertIn("R-GCN_vs_hybrid_rrf__strict_pass_fail", summary["paired_comparisons"])
             self.assertIn("R-GCN_vs_bm25__strict_pass_fail", summary["paired_comparisons"])
 
-    def test_baseline_fallback_to_gnn_v2_analysis_csv(self) -> None:
+    def test_saved_run_matches_current_inputs_and_rankings(self) -> None:
+        saved = Path(__file__).resolve().parent / "results"
+        records = pipe.load_json_records(saved / "generations.jsonl")
+        benchmark = pipe.load_json_records(pipe.DEFAULT_BENCHMARK)
+        chunks = pipe.load_json_records(pipe.DEFAULT_CHUNKS)
+        clauses = pipe.build_clause_texts(chunks, max_clause_chars=800)
+        rankings = pipe.load_rankings(pipe.DEFAULT_RANKINGS, experiment="holdout", seed=0)
+        rankings.update(pipe.load_baseline_rankings(pipe.DEFAULT_BASELINE_RANKINGS))
+        methods = ["R-GCN", "MLP", "hybrid_rrf"]
+        selected = pipe.select_queries(benchmark, methods, rankings, 5, "disagree", None, None)
+        queries = {row["query_id"]: row for row in selected}
+
+        self.assertEqual(len(queries), 35)
+        self.assertEqual(len(records), len(queries) * len(methods))
+        self.assertEqual({(row["query_id"], row["method"]) for row in records},
+                         {(query_id, method) for query_id in queries for method in methods})
+        for row in records:
+            query = queries[row["query_id"]]
+            retrieved = pipe.get_retrieved_clauses(row["method"], query, rankings, top_k=5)
+            prompt = pipe.build_user_prompt(query["query"], retrieved, clauses)
+            with self.subTest(query_id=row["query_id"], method=row["method"]):
+                self.assertEqual(retrieved, row["retrieved_clauses"])
+                self.assertEqual(pipe.prompt_sha256(prompt, row["backend"], row["model"]), row["prompt_hash"])
+
+    def test_baseline_fallback_to_architecture_csv(self) -> None:
         loaded = pipe.load_baseline_rankings(
             Path("/nonexistent/ranked_results.jsonl"),
             pipe.DEFAULT_ANALYSIS_RANKINGS,

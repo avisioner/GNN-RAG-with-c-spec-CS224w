@@ -405,7 +405,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                                                 show_progress_bar=False)
     if "hybrid_cross_encoder" in methods:
         from sentence_transformers import CrossEncoder
-        reranker = CrossEncoder(args.reranker_model)
+        reranker_revision = getattr(args, "reranker_revision", None)
+        revision_args = {"revision": reranker_revision} if reranker_revision else {}
+        reranker = CrossEncoder(args.reranker_model, **revision_args)
     candidate_k = min(args.candidate_k, audit["clauses"])
     node_by_clause = {n["clause_id"]: n["node_id"] for n in graph["nodes"]
                       if n["node_type"] == "clause"} if graph else None
@@ -507,9 +509,9 @@ def self_test() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chunks", "--clauses", dest="chunks", default=str(PROJECT_ROOT / "data/processed/chunks.jsonl"))
-    parser.add_argument("--queries", default=str(PROJECT_ROOT / "data/benchmark/spec_benchmark_v1.jsonl"))
+    parser.add_argument("--queries", default=str(PROJECT_ROOT / "data/benchmark/spec_benchmark.jsonl"))
     parser.add_argument("--graph", help="Validate graph mappings and export node IDs; never used for ranking")
-    parser.add_argument("--output-dir", default=str(PROJECT_ROOT / "results/baseline/reproduction"))
+    parser.add_argument("--output-dir", default=str(PROJECT_ROOT / "experiments/reproductions/baseline"))
     parser.add_argument("--methods", nargs="+", choices=["bm25", "dense", "hybrid_rrf", "hybrid_cross_encoder"],
                         default=["bm25", "dense", "hybrid_rrf"])
     parser.add_argument("--dense-backend", choices=["exact", "chroma"], default="exact")
@@ -518,6 +520,7 @@ def main() -> None:
     parser.add_argument("--embedding-revision", help="Optional Hugging Face model commit for reproducible runs")
     parser.add_argument("--query-prefix", default=None, help="Override query instruction (empty string disables it)")
     parser.add_argument("--reranker-model", default=DEFAULT_RERANKER)
+    parser.add_argument("--reranker-revision", help="Optional Hugging Face revision for the cross-encoder")
     parser.add_argument("--rerank", action="store_true", help="Also output hybrid_cross_encoder")
     parser.add_argument("--lexical-mode", choices=["raw", "content"], default="raw",
                         help="Optional BM25 stopword/variable/delimiter filtering; dense inputs stay unchanged")

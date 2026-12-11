@@ -9,10 +9,12 @@ SWAPS_PER_EDGE = 10
 
 
 def undirected(a: str, b: str) -> Edge:
+    """Canonicalize an unordered pair of clause IDs."""
     return (a, b) if a < b else (b, a)
 
 
 def degree_counts(edges: set[Edge]) -> tuple[Counter, Counter, Counter]:
+    """Return outgoing, incoming and unique-neighbor degree counters."""
     neighbors = {undirected(a, b) for a, b in edges}
     return (Counter(a for a, _ in edges), Counter(b for _, b in edges),
             Counter(v for edge in neighbors for v in edge))

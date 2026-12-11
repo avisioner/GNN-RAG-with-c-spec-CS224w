@@ -509,7 +509,7 @@ def main() -> None:
     parser.add_argument("--chunks", "--clauses", dest="chunks", default=str(PROJECT_ROOT / "data/processed/chunks.jsonl"))
     parser.add_argument("--queries", default=str(PROJECT_ROOT / "data/benchmark/spec_benchmark_v1.jsonl"))
     parser.add_argument("--graph", help="Validate graph mappings and export node IDs; never used for ranking")
-    parser.add_argument("--output-dir", default="results")
+    parser.add_argument("--output-dir", default=str(PROJECT_ROOT / "results/baseline/reproduction"))
     parser.add_argument("--methods", nargs="+", choices=["bm25", "dense", "hybrid_rrf", "hybrid_cross_encoder"],
                         default=["bm25", "dense", "hybrid_rrf"])
     parser.add_argument("--dense-backend", choices=["exact", "chroma"], default="exact")

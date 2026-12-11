@@ -1,8 +1,8 @@
 {
-  "chunks": "D:\\Stanford\\2026 fall\\cs224w\\project\\data\\processed\\chunks.jsonl",
-  "queries": "D:\\Stanford\\2026 fall\\cs224w\\project\\data\\benchmark\\spec_benchmark_v1.jsonl",
-  "graph": null,
-  "output_dir": "D:\\Stanford\\2026 fall\\cs224w\\project\\baseline\\specgraph_baselines\\results_ablation_query_code",
+  "chunks": "data\\processed\\chunks.jsonl",
+  "queries": "data/benchmark/spec_benchmark_v2.jsonl",
+  "graph": "data/graph/spec_graph.json",
+  "output_dir": "D:\\Stanford\\2026 fall\\cs224w\\project\\results\\baseline\\specqa_v2\\fusion_query_code",
   "methods": [
     "bm25",
     "dense",
@@ -14,20 +14,26 @@
   "dense_backend": "exact",
   "chroma_dir": ".chroma_specgraph",
   "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
   "query_prefix": "Represent this sentence for searching relevant passages: ",
   "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
   "rerank": true,
   "lexical_mode": "content",
-  "threads": 4,
+  "threads": 12,
+  "query_mode": "query_code",
+  "query_transform": "none",
+  "dense_weight": 1.0,
   "rrf_k": 60,
   "dry_run": false,
   "self_test": false,
   "top_k": [
     5,
-    10
+    10,
+    50
   ],
   "candidate_k": 50,
   "effective_candidate_k": 50,
+  "query_transform_version": null,
   "evaluation_unit": "distinct_clause",
   "evidence_unit": "best_chunk",
   "bm25": {
@@ -35,7 +41,7 @@
     "k1": 1.5,
     "b": 0.75
   },
-  "created_at_utc": "2026-10-29T00:40:21.793375+00:00",
+  "created_at_utc": "2026-12-09T19:16:03.977894+00:00",
   "packages": {
     "numpy": "2.5.4",
     "sentence-transformers": "5.7.0",
@@ -43,12 +49,17 @@
     "torch": "2.15.0+cpu"
   },
   "input_sha256": {
-    "chunks": "8dde85cbed9ab15256a8bf10b9bd38946dfbf5f7ed0e46a56ef0de44c7ca5c35",
-    "queries": "a279fbc70a3a4b293735b4b8d22a8f744fb147931b91807f95593aca5add7945",
-    "script": "5af22acad0e70a7097cea5373dea322d82236e2da9c2608d198ad46aae2b1c51"
+    "chunks": "0de991b2f253f4f3890f7e8b0b4965cc11de2976a0924dc4c7b4a0eb15970b1a",
+    "queries": "af9ebf865d600f06f6a77f9a623cf313867a43ab31e8cb9e6455b8904955151f",
+    "script": "c8f55e8ba0601c1ebd5cdb42eb7f0952b2dff137cd56b9a99fb6ff42dea56f42",
+    "query_transforms": "da4d35f2516d2f84fd8051ddd88fb0958e7a8a4601ac97020523708e236ac49a",
+    "graph": "884b8bd86eb7262618ce28a9815602ed53e15a0787244a1c9beab070ab1a80bb"
   },
-  "source_run": "D:\\Stanford\\2026 fall\\cs224w\\project\\baseline\\specgraph_baselines\\results_preliminary_bge_small",
-  "query_mode": "query_code",
+  "query_inputs_sha256": "a5ec8b7a3ea4bac7a271176b13b0379351eaba7ab0b168a7f5f9b68705f784c3",
+  "document_batching": "stable descending token length, batch size 32",
+  "document_embeddings_sha256": "d695f112ffbdd3fa0f882892f452df5e3de82ef706f88456914ec2867f765327",
+  "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "source_run": "D:\\Stanford\\2026 fall\\cs224w\\project\\results\\baseline\\specqa_v2\\query_code",
   "fusion_weights_by_method": {
     "hybrid_rrf_d1": {
       "bm25": 1,
@@ -64,9 +75,9 @@
     }
   },
   "replay_script_sha256": "01cac2d61fac304bedd8c04ba5a987d9f1a2a2098cdff687e2d72c7f0e244681",
-  "source_rankings_sha256": "c5e741976b6b9e4fc6edde7a6f34e769602ff6c046a4f1c13e0e95b76ffaf9bf",
-  "source_config_sha256": "0224506a0eed007b4d617b90c72d0ac6c4a60a681909650accdccf4277cf72a9",
-  "replayed_at_utc": "2026-10-29T01:15:00.507877+00:00",
+  "source_rankings_sha256": "90f61c25744dabb042766aa34238853b5983839ef55107f4808e24a8e3a841bb",
+  "source_config_sha256": "c7aabb502165f51f521a94a4bef9678522f7df5237139786d7374375a36f1183",
+  "replayed_at_utc": "2026-12-09T19:16:14.143203+00:00",
   "replayed_evidence_policy": "highest weighted clause-rank contribution; dense wins ties",
   "reranker_note": "Any cross-encoder result is copied from the original equal-weight run, not rerun for new weights"
 }

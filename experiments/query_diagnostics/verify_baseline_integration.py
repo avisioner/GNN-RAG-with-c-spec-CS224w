@@ -33,10 +33,10 @@ def verify(run_dir: Path, diagnostic_dir: Path, write_report: bool = True) -> di
             raise ValueError(f"Source snapshot hash mismatch: {filename}")
     if config["query_inputs_sha256"] != baseline.file_sha(run_dir / "query_inputs.jsonl"):
         raise ValueError("Exact query input hash mismatch")
-    original_queries = baseline.read_records(ROOT / "data/benchmark/spec_benchmark_v1.jsonl")
-    if baseline.file_sha(ROOT / "data/benchmark/spec_benchmark_v1.jsonl") != config["input_sha256"]["queries"]:
+    original_queries = baseline.read_records(ROOT / "data/benchmark/pilot.jsonl")
+    if baseline.file_sha(ROOT / "data/benchmark/pilot.jsonl") != config["input_sha256"]["queries"]:
         raise ValueError("Current benchmark no longer matches this run")
-    chunks_path = ROOT / "data/processed/chunks.jsonl"
+    chunks_path = ROOT / "experiments/pilot/artifacts/corpus_v1/chunks.jsonl"
     if baseline.file_sha(chunks_path) != config["input_sha256"]["chunks"]:
         raise ValueError("Current corpus no longer matches this run")
     chunks = {c["chunk_id"]: c for c in baseline.read_records(chunks_path)}
@@ -92,8 +92,8 @@ def verify(run_dir: Path, diagnostic_dir: Path, write_report: bool = True) -> di
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-dir", type=Path, default=ROOT / "results/baseline/operator_gloss")
-    parser.add_argument("--diagnostic-dir", type=Path, default=ROOT / "results/query_diagnostics")
+    parser.add_argument("--run-dir", type=Path, default=ROOT / "experiments/pilot/results/baseline/operator_gloss")
+    parser.add_argument("--diagnostic-dir", type=Path, default=ROOT / "experiments/query_diagnostics/results")
     parser.add_argument("--check-only", action="store_true", help="Verify without overwriting the historical verification record")
     args = parser.parse_args()
     result = verify(args.run_dir, args.diagnostic_dir, write_report=not args.check_only)

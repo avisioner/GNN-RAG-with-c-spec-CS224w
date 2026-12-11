@@ -16,3 +16,6 @@ Thumbs.db
 # Original local reference documents; this repository release covers code/data.
 /CS224W_Final_Project_Ideas.docx
 /CS224W_Proposal.pdf
+
+# Local evaluation reruns
+/experiments/reproductions/

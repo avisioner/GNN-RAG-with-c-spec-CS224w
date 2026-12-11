@@ -1,4 +1,4 @@
-"""Per-query outputs and paired summaries for the v2 GNN experiments."""
+"""Per-query outputs and paired summaries for the SpecQA GNN experiments."""
 from __future__ import annotations
 
 import csv
@@ -16,6 +16,7 @@ METRICS = {"complete_coverage@10": "Coverage@10", "recall@5": "Recall@5",
 
 def write_results(out: Path, rows: list[dict], folds: list[dict], rewires: list[dict],
                   n_clauses: int, n_chunks: int, n_refs: int, n_pairs: int) -> None:
+    """Write per-query metrics and summarize paired differences by protocol."""
     with (out / "per_query.csv").open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(rows[0]))
         writer.writeheader()
@@ -61,7 +62,7 @@ def write_results(out: Path, rows: list[dict], folds: list[dict], rewires: list[
 
     common = [("MLP", "MLP", None), ("R-GCN", "R-GCN", None)]
     lines = [
-        "# GNN follow-up on SpecQA v2", "",
+        "# GNN follow-up on SpecQA", "",
         f"Five difficulty-stratified folds on {n_queries} queries, with {n_clauses:,} text-bearing clauses "
         f"({n_chunks:,} chunks) and {n_refs:,} directed references. R-GCN uses forward and reverse references as "
         "separate relations. Both models use question-only BGE-small and BM25 features. The MLP also receives "

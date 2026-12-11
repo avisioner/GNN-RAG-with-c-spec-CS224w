@@ -198,14 +198,14 @@ def report(output, analysis, query_features, queries, rewrites, all_rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "results/query_diagnostics")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "experiments/query_diagnostics/results")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--analyze-only", action="store_true")
     args = parser.parse_args()
     output = args.output_dir
     output.mkdir(parents=True, exist_ok=True)
-    benchmark = ROOT / "data/benchmark/spec_benchmark_v1.jsonl"
-    corpus = ROOT / "data/processed/chunks.jsonl"
+    benchmark = ROOT / "data/benchmark/pilot.jsonl"
+    corpus = ROOT / "experiments/pilot/artifacts/corpus_v1/chunks.jsonl"
     queries = baseline.read_records(benchmark)
     rewrites_path = Path(__file__).with_name("explicit_questions.json")
     rewrites = json.loads(rewrites_path.read_text(encoding="utf-8"))
@@ -225,7 +225,7 @@ def main():
         report(output, analysis, query_features, queries, rewrites, all_rows)
         print("Analysis/report regenerated without inference.")
         return
-    graph_path = ROOT / "artifacts/graph/clause_graph.json"
+    graph_path = ROOT / "experiments/pilot/artifacts/graph/clause_graph.json"
     hashes = {"queries": sha(benchmark), "chunks": sha(corpus), "rewrites": sha(rewrites_path),
               "graph": sha(graph_path), "runner": sha(__file__), "variants": sha(Path(__file__).with_name("query_variants.py")),
               "retrieval_module": sha(baseline.__file__)}
@@ -252,7 +252,7 @@ def main():
     torch.set_num_threads(args.threads)
     from sentence_transformers import SentenceTransformer
     model_name = baseline.DEFAULT_EMBEDDING
-    revisions = json.loads((ROOT / "results/baseline/summary/model_revisions.json").read_text())
+    revisions = json.loads((ROOT / "experiments/pilot/results/baseline/summary/model_revisions.json").read_text())
     model = SentenceTransformer(model_name, revision=revisions[model_name])
     prefix = "Represent this sentence for searching relevant passages: "
     chunks = [baseline.normalize_chunk(c) for c in baseline.read_records(corpus)]
@@ -278,7 +278,7 @@ def main():
     a_norm = normalized_adjacency(adjacency(graph, DEFAULT_EDGE_TYPES))
     cached = load_scores()
     assert ids == cached["clause_ids"] and [q["query_id"] for q in queries] == cached["query_ids"]
-    saved = {r["query_id"]: r for r in baseline.read_records(ROOT / "results/baseline/question_only/ranked_results.jsonl")}
+    saved = {r["query_id"]: r for r in baseline.read_records(ROOT / "experiments/pilot/results/baseline/question_only/ranked_results.jsonl")}
     scores = {v: {"dense": [], "bm25": []} for v in VARIANTS}
     rankings, all_rows = [], []
     baseline_checks = 0
@@ -320,7 +320,7 @@ def main():
               "embedding_model": model_name, "embedding_revision": revisions[model_name], "query_prefix": prefix,
               "packages": {p: version(p) for p in ("torch", "numpy", "sentence-transformers", "transformers")},
               "reference_rankings_verified": baseline_checks, "document_embedding_sha256": sha(cache_file),
-              "reference_scores_sha256": sha(ROOT / "artifacts/scores/question_scores.json"),
+              "reference_scores_sha256": sha(ROOT / "experiments/pilot/artifacts/scores/question_scores.json"),
               "document_truncation": baseline.truncation_report(model, docs),
               "query_truncation": baseline.truncation_report(model, [prefix + t for t in texts]),
               "query_count": len(queries), "representations_per_query": len(VARIANTS)}
