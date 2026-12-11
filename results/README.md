@@ -62,6 +62,7 @@ answers; nine source chunks exceed the encoder's token limit.
 | Graph expansion milestone and ablations | [Graph results](milestone/RESULTS.md) | [Per-query metrics](milestone/per_query.csv), [data audit](milestone/data_validation.md), [configuration](milestone/run_config.json) |
 | GNN milestone on SpecQA v1 | [GNN milestone](gnn_milestone/RESULTS.md) | [Per-query metrics](gnn_milestone/per_query.csv), [configuration](gnn_milestone/run_config.json) |
 | GNN clause holdout and ablations on SpecQA v2 | [SpecQA v2 GNN results](gnn_v2_holdout_ablations/RESULTS.md) | [Per-query rankings and metrics](gnn_v2_holdout_ablations/per_query.csv), [configuration and fold membership](gnn_v2_holdout_ablations/run_config.json), [reproduction](../graph/specgraph_gnn/README.md) |
+| SpecQA v2 test generation & compiler pass/fail evaluation | [Test generation results](test_generation/RESULTS.md) | [Per-query comparison](test_generation/per_query_comparison.csv), [summary metrics](test_generation/summary.json), [generated C++23 tests](test_generation/generations.jsonl), [reproduction](../experiments/test_generation/README.md) |
 
 ## Reproduction and provenance
 
